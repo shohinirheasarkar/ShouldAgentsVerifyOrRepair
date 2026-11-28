@@ -48,6 +48,8 @@ POLICY_NAMES = (
     "p2",
     "periodic-refresh-stale",
 )
+LEARNED_POLICY_NAMES = ("p3", "p3-hedged")
+SUPPORTED_POLICY_NAMES = (*POLICY_NAMES, *LEARNED_POLICY_NAMES)
 # Policies that may answer from a stale summary; scored with λ and the
 # stale-allowed oracle (synthetic-v2 only).
 STALE_USE_POLICIES = frozenset({"periodic-refresh-stale"})
@@ -58,7 +60,7 @@ RUN_KEYS = (
     "workload_format", "memories", "policy", "verify_cost", "repair_cost", "cost_ratio",
     "stale_penalty", "oracle", "refresh_interval_events", "repair_slots_per_tick",
     "budget_units", "budget_window_seconds", "queue_order", "budget_oracle_method",
-    "cost_profile_id", "group",
+    "cost_profile_id", "predictor_id", "p3_trust_margin", "group",
 )
 # Run-level budget counters, reported on the "all" row only.
 BUDGET_METRICS = ("deferrals", "executed_from_queue", "requeued", "still_queued", "peak_queue",
@@ -66,7 +68,8 @@ BUDGET_METRICS = ("deferrals", "executed_from_queue", "requeued", "still_queued"
 # Columns added after the midterm; older CSVs without them still summarize.
 LEGACY_DEFAULTS = {"workload_format": SYNTHETIC_FORMAT, "stale_penalty": "0.0",
                    "oracle": ORACLE_VERIFY_REPAIR, "budget_units": "", "budget_window_seconds": "",
-                   "queue_order": "", "budget_oracle_method": "", "cost_profile_id": ""}
+                   "queue_order": "", "budget_oracle_method": "", "cost_profile_id": "",
+                   "predictor_id": "", "p3_trust_margin": ""}
 METRICS = (
     "queries", "verifications", "repairs", "verify_cost_total", "repair_cost_total",
     "stale_source_uses", "total_cost", "oracle_cost", "regret", "cost_vs_oracle",
@@ -96,6 +99,9 @@ def make_policy(
     refresh_interval_events: int = 100,
     repair_slots_per_tick: int = 1,
     prediction_config: PredictionConfig | None = None,
+    *,
+    learned_predictor=None,
+    p3_trust_margin: float | None = None,
 ):
     """Construct a policy by its CLI name; schedule options apply where used."""
     if name == "oldest-first":
@@ -106,6 +112,15 @@ def make_policy(
         return PeriodicRefreshStale(refresh_interval_events)
     if name == "p2":
         return PredictedThreshold(prediction_config or PredictionConfig())
+    if name in LEARNED_POLICY_NAMES:
+        from verify_repair.learned_demand import XGBoostDemandPredictor
+        from verify_repair.policies.learned_threshold import LearnedThreshold
+        if learned_predictor is None:
+            raise ValueError("P3 policies require a saved predictor (--p3-model)")
+        if isinstance(learned_predictor, (str, Path)):
+            learned_predictor = XGBoostDemandPredictor.load(learned_predictor)
+        return LearnedThreshold(learned_predictor, hedged=name == "p3-hedged",
+                                trust_margin=p3_trust_margin)
     simple = {
         "verify-only": VerifyOnly,
         "eager-refresh": EagerRefresh,
@@ -131,6 +146,8 @@ def run_experiment(
     queue_order: str = "predicted-savings",
     budget_oracle_method: str = EXACT,
     cost_profile=None,
+    learned_predictor=None,
+    p3_trust_margin: float | None = None,
 ) -> Iterator[dict]:
     """Yield result rows; every policy replays identical saved inputs.
 
@@ -153,7 +170,9 @@ def run_experiment(
     if budget_units is not None:
         RepairBudget(budget_units, budget_window_seconds, queue_order)  # fail before replay
     for name in policies or POLICY_NAMES:
-        make_policy(name, refresh_interval_events, repair_slots_per_tick)  # fail before replay
+        make_policy(name, refresh_interval_events, repair_slots_per_tick,
+                    learned_predictor=learned_predictor,
+                    p3_trust_margin=p3_trust_margin)  # fail before replay
     for path in workload_paths:
         raw = Path(path).read_bytes()
         workload = read_workload(path)
@@ -169,7 +188,9 @@ def run_experiment(
         for verify_cost, repair_cost in cost_pairs:
             config = replace(base, verify_cost_units=verify_cost, repair_cost_units=repair_cost)
             for name in names:
-                policy = make_policy(name, refresh_interval_events, repair_slots_per_tick)
+                policy = make_policy(name, refresh_interval_events, repair_slots_per_tick,
+                                     learned_predictor=learned_predictor,
+                                     p3_trust_margin=p3_trust_margin)
                 db, ledger, summaries, retriever, events = (
                     load_evolving(workload) if evolving else load_synthetic(workload))
                 try:
@@ -224,6 +245,10 @@ def run_experiment(
                         "budget_window_seconds": budget_window_seconds if budget_units is not None else None,
                         "queue_order": queue_order if budget_units is not None else None,
                         "cost_profile_id": cost_profile.profile_id if cost_profile is not None else None,
+                        "predictor_id": (policy.learned_predictor.model_id
+                                         if name in LEARNED_POLICY_NAMES else None),
+                        "p3_trust_margin": (policy.trust_margin
+                                            if name == "p3-hedged" else None),
                         "group": score.group,
                         "group_memories": score.memories,
                         **{key: (result.budget or {}).get(key) if score.group == "all" else None

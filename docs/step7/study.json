@@ -1,0 +1,55 @@
+{
+  "cost_profile": {
+    "profile_id": "llm-wall_ms-pilot2001",
+    "repair_estimate": 3321.450653572095,
+    "sha256": "06f9553411394762873c8bd39c07c6b35adcec1c22f67d340a5ac5cd9f76f738",
+    "unit": "wall_ms",
+    "verify_estimate": 885.9293653017548
+  },
+  "development_rows": 320,
+  "feature_groups": {
+    "access_history": [
+      "total_accesses",
+      "decayed_accesses",
+      "access_rate_per_second",
+      "recency_seconds",
+      "accesses_since_change"
+    ],
+    "change_history": [
+      "changes_seen",
+      "seconds_since_change",
+      "change_type_correction",
+      "change_type_update",
+      "change_type_retraction",
+      "change_type_temporary_exception",
+      "change_type_expiry"
+    ],
+    "complexity": [
+      "fact_count",
+      "parent_count",
+      "child_count",
+      "summary_chars"
+    ],
+    "cost_budget": [
+      "verify_cost",
+      "repair_cost",
+      "budget_enabled",
+      "budget_remaining",
+      "budget_capacity",
+      "budget_window_seconds"
+    ]
+  },
+  "format": "p3-study-v1",
+  "inference_timing_enabled": true,
+  "limitation": "Small development cost-replay study; no held-out accuracy, bound, or research conclusion.",
+  "memories_per_trace": 60,
+  "model_id": "54a22cf35522726f8add2e1d83646cebc5c52523a3aaa847675359128f9ca1c9",
+  "model_manifest": "frozen/manifest.json",
+  "preprocessing": "none; fixed numeric feature schema",
+  "selected_trust_margin": 1.0,
+  "split_manifest": "workloads/split_manifest.json",
+  "split_manifest_sha256": "f185703ebe55c91af403e767b27403c1b75e5faa5d5bb27096448e495c683f3c",
+  "test_evaluated": false,
+  "training_seed": 7701,
+  "unseen_shift_evaluated": false
+}

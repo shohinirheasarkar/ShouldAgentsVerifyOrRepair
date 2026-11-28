@@ -1,0 +1,176 @@
+{
+  "config": {
+    "half_life_seconds": 3600.0,
+    "horizon_seconds": 3600.0,
+    "min_accesses": 3,
+    "min_episode_accesses": 2,
+    "trust_margin": 1.0
+  },
+  "feature_names": [
+    "total_accesses",
+    "decayed_accesses",
+    "access_rate_per_second",
+    "recency_seconds",
+    "accesses_since_change",
+    "fact_count",
+    "parent_count",
+    "child_count",
+    "summary_chars",
+    "verify_cost",
+    "repair_cost",
+    "budget_enabled",
+    "budget_remaining",
+    "budget_capacity",
+    "budget_window_seconds"
+  ],
+  "feature_schema": "p3-features-v1",
+  "format": "p3-model-v1",
+  "model_file": "model.json",
+  "model_sha256": "3c5eecb85a0f74fc74846e544910fd9946513795d2af2c90700ab20c8b777c3c",
+  "training": {
+    "candidates": [
+      {
+        "dev_rmse": 2.1271361009326846,
+        "max_depth": 2,
+        "rounds": 32
+      },
+      {
+        "dev_rmse": 2.10128884222472,
+        "max_depth": 2,
+        "rounds": 64
+      },
+      {
+        "dev_rmse": 2.0713851662877794,
+        "max_depth": 4,
+        "rounds": 32
+      },
+      {
+        "dev_rmse": 2.0621399853540554,
+        "max_depth": 4,
+        "rounds": 64
+      }
+    ],
+    "datasets": {
+      "dev": [
+        {
+          "dataset_id": "synthetic-v2-cecf8a8facb6586b",
+          "demand_mode": "stable",
+          "path": "dev-stable-seed7201.json",
+          "seed": 7201,
+          "sha256": "45ea16758c4fabdd42f51935842e4751e52758f5c4bb707fa05716f13da890e6",
+          "trace_sha256": "25466a8a556bd2d4057efd59a39b5c347c0a58d947b2e8699a90653c5395c864"
+        },
+        {
+          "dataset_id": "synthetic-v2-9d51fb4e4acef27b",
+          "demand_mode": "bursty",
+          "path": "dev-bursty-seed7201.json",
+          "seed": 7201,
+          "sha256": "619bc785c43401aae2836a135786dd28f96e1cd0095488ba243aa0c0f943b6d4",
+          "trace_sha256": "dd1ea0b68d42bc4e3434d05036f7125ed43338a43cf237692f0c93ef07cfdf34"
+        },
+        {
+          "dataset_id": "synthetic-v2-6e7833b9efaebbd2",
+          "demand_mode": "stable",
+          "path": "dev-stable-seed7202.json",
+          "seed": 7202,
+          "sha256": "ecc1c85f88d95ed55a4bd5e26d448edb1f9aff5e545cfc25b28a4bcff7fff37d",
+          "trace_sha256": "62035f2c2dcdb6acdd765814b32afd2303f29d6729ff92dca6892e08cc11300e"
+        },
+        {
+          "dataset_id": "synthetic-v2-289d0f021dbc71ea",
+          "demand_mode": "bursty",
+          "path": "dev-bursty-seed7202.json",
+          "seed": 7202,
+          "sha256": "8b9169b9363efc35134d5495b66cb78959ad3e3caf0e406ad512490f52b97bce",
+          "trace_sha256": "e25ac560767fbd42a3260899cec90b305cdbdf80ae17699101dbbe8e23f84ec4"
+        }
+      ],
+      "train": [
+        {
+          "dataset_id": "synthetic-v2-6340b96890088207",
+          "demand_mode": "stable",
+          "path": "train-stable-seed7101.json",
+          "seed": 7101,
+          "sha256": "cd6c835913ba5f19066cb3a98282c9761277e7cda0c70f1ff92fce84e61dfef9",
+          "trace_sha256": "ed170200c179f82ecc0584bb81c4f4a61aa762fff3408a1ad6b89650d01506fc"
+        },
+        {
+          "dataset_id": "synthetic-v2-884cd57f6bda8a89",
+          "demand_mode": "bursty",
+          "path": "train-bursty-seed7101.json",
+          "seed": 7101,
+          "sha256": "aebc02eaafbac0fe99f008d9311677af9a1f64b36d3e90c65dd527d565057c83",
+          "trace_sha256": "e5c53b30a337ace5598c7c54256ecd5df5558c40ad579c49d7ca2ffc75d65ec1"
+        },
+        {
+          "dataset_id": "synthetic-v2-23976f5b4fa11890",
+          "demand_mode": "stable",
+          "path": "train-stable-seed7102.json",
+          "seed": 7102,
+          "sha256": "ad98037ae13ffaa44fad137bc408a80eee5443e11af78381c686140da4d04d73",
+          "trace_sha256": "13598bb784c11dbe83ee1da651391560ce3c141db1e46849928f45ef82155c5a"
+        },
+        {
+          "dataset_id": "synthetic-v2-b6c8b38a55f22923",
+          "demand_mode": "bursty",
+          "path": "train-bursty-seed7102.json",
+          "seed": 7102,
+          "sha256": "a54b36db4311aa19dff3c27c727d9ea49e0d26f95d3d6c35c1c18bfef6d620e6",
+          "trace_sha256": "6ea931d951a9d942261f2339e0b67541bbe3903fd9b5a73f056bfff02a6cec58"
+        },
+        {
+          "dataset_id": "synthetic-v2-9019385272b0d37b",
+          "demand_mode": "stable",
+          "path": "train-stable-seed7103.json",
+          "seed": 7103,
+          "sha256": "358f6fbc6daa45784f331d8182a3e567aa71be55be82d78a50e55026bdbc98ad",
+          "trace_sha256": "b2ae436c3af8047bde5c145287faea5879a2114eb05fc068c7ac50e59e76a49e"
+        },
+        {
+          "dataset_id": "synthetic-v2-36899bfb8f3178d1",
+          "demand_mode": "bursty",
+          "path": "train-bursty-seed7103.json",
+          "seed": 7103,
+          "sha256": "eab9b681feb900d8f3b57ca85baa549e1926baa356ca67fd389fa3db6148478c",
+          "trace_sha256": "0399e41c3c68fbc88b46dedb96f67b0b541f7bb6be35927052cb4ce2cb839052"
+        }
+      ]
+    },
+    "dev_rows": 1860,
+    "feature_row_sha256": {
+      "dev": "144cc867f1859cd4bd85b34ed4d6bab722ef4824dfaa3ed3e47ba23f0baf9c4c",
+      "train": "626ad3a799f41c0820d81a9c82d9a926f52f873e837906f8d27cfa74dc8d39c5"
+    },
+    "fit_split": "train",
+    "fixed_parameters": {
+      "colsample_bytree": 1.0,
+      "device": "cpu",
+      "eta": 0.1,
+      "nthread": 1,
+      "objective": "reg:squarederror",
+      "seed": 7701,
+      "subsample": 1.0,
+      "tree_method": "hist"
+    },
+    "held_out_used": false,
+    "label_definition": "Additional successful retrieved-summary accesses strictly after the current event, before the forecast horizon or next relevant source change (including effective expiry), whichever comes first. Exclude right-censored rows.",
+    "objective": "reg:squarederror",
+    "preprocessing": "none; fixed numeric schema",
+    "runtime": {
+      "device": "cpu",
+      "nthread": 1,
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "python": "3.11.16",
+      "xgboost": "3.2.0"
+    },
+    "selected_parameters": {
+      "max_depth": 4,
+      "rounds": 64
+    },
+    "selection_metric": "development RMSE",
+    "split_manifest_sha256": "f185703ebe55c91af403e767b27403c1b75e5faa5d5bb27096448e495c683f3c",
+    "training_rows": 2962,
+    "training_seed": 7701,
+    "tuning_split": "dev"
+  }
+}

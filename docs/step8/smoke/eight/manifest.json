@@ -1,0 +1,31 @@
+{
+  "change_count": 23,
+  "environment": "environment.json",
+  "environment_excluded_from_determinism": true,
+  "files": {
+    "costs.png": "c443100f2ec055d46d30b79e3a7d5627d0723e70f380cae7178584ca5ead09bd",
+    "results.csv": "fcce72471afb9cea09b5ad2881dcdf1dcc8d11782a28d62d3f3ec77b6715a9a0",
+    "settings.json": "052e71a938ec473acd65c674d4008977529a8c9a7e7ced7f111be6c9d29c927a",
+    "source_identity.json": "720903dc2686da617293d046de691059ee3f2d8a0fafb8ef39130483786aea6a",
+    "summary.csv": "38d1ed7258f7d86482c4db9c245f720c4717084d8795b088f483a3d08a346078",
+    "workload.json": "ad042d365c837e81deb807dba8190378aa79f3607f1bd1c7d42a9659daf659c9"
+  },
+  "format": "artifact-smoke-v1",
+  "policies": [
+    "verify-only",
+    "eager-refresh",
+    "repair-on-first-access",
+    "periodic-refresh",
+    "oldest-first",
+    "p1",
+    "p2",
+    "periodic-refresh-stale"
+  ],
+  "purpose": "artifact-audit development smoke; no held-out evaluation",
+  "query_count": 69,
+  "result_rows": 32,
+  "settings_sha256": "052e71a938ec473acd65c674d4008977529a8c9a7e7ced7f111be6c9d29c927a",
+  "source_sha256": "a781a236c8abe91f7b79927d1cf91bae65e7339a186260eb195c5170f974e391",
+  "trace_hash": "35305f4d40885c9c4b8b9b84367ba76f21b3f6fee4357fce6725d21215c13f48",
+  "workload_sha256": "ad042d365c837e81deb807dba8190378aa79f3607f1bd1c7d42a9659daf659c9"
+}

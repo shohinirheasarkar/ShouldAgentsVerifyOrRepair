@@ -1,0 +1,1465 @@
+{
+  "dependencies": [
+    {
+      "declared_license_first_line": [
+        "Apache"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "accelerate",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/accelerate"
+      },
+      "source": "https://pypi.org/pypi/accelerate/1.16.0/json",
+      "version": "1.16.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "annotated-doc",
+      "project_urls": {
+        "Changelog": "https://github.com/fastapi/annotated-doc/release-notes.md",
+        "Documentation": "https://github.com/fastapi/annotated-doc",
+        "Homepage": "https://github.com/fastapi/annotated-doc",
+        "Issues": "https://github.com/fastapi/annotated-doc/issues",
+        "Repository": "https://github.com/fastapi/annotated-doc"
+      },
+      "source": "https://pypi.org/pypi/annotated-doc/0.0.7/json",
+      "version": "0.0.7"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": "MIT",
+      "name": "annotated-types",
+      "project_urls": {
+        "Changelog": "https://github.com/annotated-types/annotated-types/releases",
+        "Homepage": "https://github.com/annotated-types/annotated-types",
+        "Source": "https://github.com/annotated-types/annotated-types"
+      },
+      "source": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "version": "0.8.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "anyio",
+      "project_urls": {
+        "Changelog": "https://anyio.readthedocs.io/en/stable/versionhistory.html",
+        "Documentation": "https://anyio.readthedocs.io/en/latest/",
+        "Issue tracker": "https://github.com/agronholm/anyio/issues",
+        "Source code": "https://github.com/agronholm/anyio"
+      },
+      "source": "https://pypi.org/pypi/anyio/4.16.0/json",
+      "version": "4.16.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "bitsandbytes",
+      "project_urls": {
+        "changelog": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/CHANGELOG.md",
+        "docs": "https://huggingface.co/docs/bitsandbytes/main",
+        "homepage": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+        "issues": "https://github.com/bitsandbytes-foundation/bitsandbytes/issues"
+      },
+      "source": "https://pypi.org/pypi/bitsandbytes/0.50.2/json",
+      "version": "0.50.2"
+    },
+    {
+      "declared_license_first_line": [
+        "MPL-2.0"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_expression": null,
+      "name": "certifi",
+      "project_urls": {
+        "Homepage": "https://github.com/certifi/python-certifi",
+        "Source": "https://github.com/certifi/python-certifi"
+      },
+      "source": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "version": "2026.11.20"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "charset-normalizer",
+      "project_urls": {
+        "Changelog": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+        "Code": "https://github.com/jawah/charset_normalizer",
+        "Documentation": "https://charset-normalizer.readthedocs.io/",
+        "Issue tracker": "https://github.com/jawah/charset_normalizer/issues"
+      },
+      "source": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+      "version": "3.5.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "click",
+      "project_urls": {
+        "Changes": "https://click.palletsprojects.com/page/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://click.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/click/"
+      },
+      "source": "https://pypi.org/pypi/click/8.5.1/json",
+      "version": "8.5.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "cloudpickle",
+      "project_urls": {
+        "Homepage": "https://github.com/cloudpipe/cloudpickle"
+      },
+      "source": "https://pypi.org/pypi/cloudpickle/3.1.3/json",
+      "version": "3.1.3"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD 3-Clause License"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "contourpy",
+      "project_urls": {
+        "Changelog": "https://contourpy.readthedocs.io/en/latest/changelog.html",
+        "Documentation": "https://contourpy.readthedocs.io",
+        "Homepage": "https://github.com/contourpy/contourpy",
+        "Repository": "https://github.com/contourpy/contourpy"
+      },
+      "source": "https://pypi.org/pypi/contourpy/1.3.3/json",
+      "version": "1.3.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "name": "cuda-bindings",
+      "project_urls": {
+        "Documentation": "https://nvidia.github.io/cuda-python/",
+        "Repository": "https://github.com/NVIDIA/cuda-python"
+      },
+      "source": "https://pypi.org/pypi/cuda-bindings/13.5.0/json",
+      "version": "13.5.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "name": "cuda-pathfinder",
+      "project_urls": {
+        "Documentation": "https://nvidia.github.io/cuda-python/",
+        "Repository": "https://github.com/NVIDIA/cuda-python"
+      },
+      "source": "https://pypi.org/pypi/cuda-pathfinder/1.9.1/json",
+      "version": "1.9.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "cuda-toolkit",
+      "project_urls": {
+        "documentation": "https://docs.nvidia.com/cuda/",
+        "homepage": "https://developer.nvidia.com/cuda-toolkit"
+      },
+      "source": "https://pypi.org/pypi/cuda-toolkit/13.2.2/json",
+      "version": "13.2.2"
+    },
+    {
+      "declared_license_first_line": [
+        "Copyright (c) 2015, matplotlib project All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:  * Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.  * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.  * Neither the name of the matplotlib project nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "cycler",
+      "project_urls": {
+        "homepage": "https://matplotlib.org/cycler/",
+        "repository": "https://github.com/matplotlib/cycler"
+      },
+      "source": "https://pypi.org/pypi/cycler/0.12.1/json",
+      "version": "0.12.1"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache 2.0"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "datasets",
+      "project_urls": {
+        "Download": "https://github.com/huggingface/datasets/tags",
+        "Homepage": "https://github.com/huggingface/datasets"
+      },
+      "source": "https://pypi.org/pypi/datasets/5.2.0/json",
+      "version": "5.2.0"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-3-Clause"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "dill",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/uqfoundation/dill/issues",
+        "Documentation": "http://dill.rtfd.io",
+        "Download": "https://pypi.org/project/dill/#files",
+        "Homepage": "https://github.com/uqfoundation/dill",
+        "Source Code": "https://github.com/uqfoundation/dill"
+      },
+      "source": "https://pypi.org/pypi/dill/0.4.1/json",
+      "version": "0.4.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "faiss-cpu",
+      "project_urls": {
+        "Documentation": "https://github.com/facebookresearch/faiss/wiki",
+        "Homepage": "https://github.com/facebookresearch/faiss",
+        "Issues": "https://github.com/facebookresearch/faiss/issues",
+        "Repository": "https://github.com/facebookresearch/faiss"
+      },
+      "source": "https://pypi.org/pypi/faiss-cpu/1.15.1/json",
+      "version": "1.15.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "filelock",
+      "project_urls": {
+        "Changelog": "https://py-filelock.readthedocs.io/en/latest/changelog.html",
+        "Documentation": "https://py-filelock.readthedocs.io",
+        "Homepage": "https://github.com/tox-dev/filelock",
+        "Source": "https://github.com/tox-dev/filelock",
+        "Tracker": "https://github.com/tox-dev/filelock/issues"
+      },
+      "source": "https://pypi.org/pypi/filelock/4.3.2/json",
+      "version": "4.3.2"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "flagembedding",
+      "project_urls": {
+        "Homepage": "https://github.com/FlagOpen/FlagEmbedding"
+      },
+      "source": "https://pypi.org/pypi/flagembedding/1.4.2/json",
+      "version": "1.4.2"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "fonttools",
+      "project_urls": {
+        "Homepage": "http://github.com/fonttools/fonttools"
+      },
+      "source": "https://pypi.org/pypi/fonttools/4.69.1/json",
+      "version": "4.69.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "fsspec",
+      "project_urls": {
+        "Changelog": "https://filesystem-spec.readthedocs.io/en/latest/changelog.html",
+        "Documentation": "https://filesystem-spec.readthedocs.io/en/latest/",
+        "Homepage": "https://github.com/fsspec/filesystem_spec"
+      },
+      "source": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+      "version": "2026.9.0"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "h11",
+      "project_urls": {
+        "Homepage": "https://github.com/python-hyper/h11"
+      },
+      "source": "https://pypi.org/pypi/h11/0.16.0/json",
+      "version": "0.16.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": "Apache-2.0",
+      "name": "hf-xet",
+      "project_urls": {
+        "Documentation": "https://huggingface.co/docs/hub/xet/index",
+        "Homepage": "https://github.com/huggingface/xet-core",
+        "Issues": "https://github.com/huggingface/xet-core/issues",
+        "Repository": "https://github.com/huggingface/xet-core.git"
+      },
+      "source": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+      "version": "1.8.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "name": "httpcore2",
+      "project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
+      },
+      "source": "https://pypi.org/pypi/httpcore2/2.16.2/json",
+      "version": "2.16.2"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "name": "httpx2",
+      "project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2"
+      },
+      "source": "https://pypi.org/pypi/httpx2/2.16.2/json",
+      "version": "2.16.2"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache-2.0"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "huggingface-hub",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/huggingface_hub"
+      },
+      "source": "https://pypi.org/pypi/huggingface-hub/2.5.0/json",
+      "version": "2.5.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "idna",
+      "project_urls": {
+        "Changelog": "https://github.com/kjd/idna/blob/master/HISTORY.md",
+        "Issue tracker": "https://github.com/kjd/idna/issues",
+        "Source": "https://github.com/kjd/idna"
+      },
+      "source": "https://pypi.org/pypi/idna/3.20/json",
+      "version": "3.20"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "iniconfig",
+      "project_urls": {
+        "Homepage": "https://github.com/pytest-dev/iniconfig"
+      },
+      "source": "https://pypi.org/pypi/iniconfig/2.3.0/json",
+      "version": "2.3.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "ir-datasets",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/ir-datasets/ir-datasets/issues",
+        "Documentation": "https://project.readthedocs.io/",
+        "Homepage": "https://ir-datasets.com/",
+        "Issues": "https://github.com/ir-datasets/ir-datasets/issues",
+        "Source": "https://github.com/ir-datasets/ir-datasets"
+      },
+      "source": "https://pypi.org/pypi/ir-datasets/0.6.3/json",
+      "version": "0.6.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "jinja2",
+      "project_urls": {
+        "Changes": "https://jinja.palletsprojects.com/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://jinja.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/jinja/"
+      },
+      "source": "https://pypi.org/pypi/jinja2/3.1.6/json",
+      "version": "3.1.6"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "joblib",
+      "project_urls": {
+        "Homepage": "https://joblib.readthedocs.io",
+        "Source": "https://github.com/joblib/joblib"
+      },
+      "source": "https://pypi.org/pypi/joblib/1.6.0/json",
+      "version": "1.6.0"
+    },
+    {
+      "declared_license_first_line": [
+        "========================="
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "kiwisolver",
+      "project_urls": {
+        "changelog": "https://github.com/nucleic/kiwi/blob/main/releasenotes.rst",
+        "documentation": "https://kiwisolver.readthedocs.io/en/latest/",
+        "homepage": "https://github.com/nucleic/kiwi",
+        "repository": "https://github.com/nucleic/kiwi"
+      },
+      "source": "https://pypi.org/pypi/kiwisolver/1.5.1/json",
+      "version": "1.5.1"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-3-Clause"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "lxml",
+      "project_urls": {
+        "Bug Tracker": "https://bugs.launchpad.net/lxml",
+        "Homepage": "https://lxml.de/",
+        "Source": "https://github.com/lxml/lxml"
+      },
+      "source": "https://pypi.org/pypi/lxml/6.2.0/json",
+      "version": "6.2.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "lz4",
+      "project_urls": {
+        "Homepage": "https://github.com/python-lz4/python-lz4"
+      },
+      "source": "https://pypi.org/pypi/lz4/4.4.5/json",
+      "version": "4.4.5"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "markdown-it-py",
+      "project_urls": {
+        "Documentation": "https://markdown-it-py.readthedocs.io",
+        "Homepage": "https://github.com/executablebooks/markdown-it-py"
+      },
+      "source": "https://pypi.org/pypi/markdown-it-py/4.3.0/json",
+      "version": "4.3.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "markupsafe",
+      "project_urls": {
+        "Changes": "https://markupsafe.palletsprojects.com/page/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://markupsafe.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/markupsafe/"
+      },
+      "source": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+      "version": "3.0.4"
+    },
+    {
+      "declared_license_first_line": [
+        "License agreement for matplotlib versions 1.3.0 and later"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "license_expression": null,
+      "name": "matplotlib",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/matplotlib/matplotlib/issues",
+        "Documentation": "https://matplotlib.org",
+        "Donate": "https://numfocus.org/donate-to-matplotlib",
+        "Download": "https://matplotlib.org/stable/install/index.html",
+        "Forum": "https://discourse.matplotlib.org/",
+        "Homepage": "https://matplotlib.org",
+        "Source Code": "https://github.com/matplotlib/matplotlib"
+      },
+      "source": "https://pypi.org/pypi/matplotlib/3.11.0/json",
+      "version": "3.11.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "mdurl",
+      "project_urls": {
+        "Homepage": "https://github.com/executablebooks/mdurl"
+      },
+      "source": "https://pypi.org/pypi/mdurl/0.1.2/json",
+      "version": "0.1.2"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "mpmath",
+      "project_urls": {
+        "Documentation": "http://mpmath.org/doc/current/",
+        "Homepage": "http://mpmath.org/",
+        "Source": "https://github.com/fredrik-johansson/mpmath",
+        "Tracker": "https://github.com/fredrik-johansson/mpmath/issues"
+      },
+      "source": "https://pypi.org/pypi/mpmath/1.3.0/json",
+      "version": "1.3.0"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-3-Clause"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "multiprocess",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/uqfoundation/multiprocess/issues",
+        "Documentation": "http://multiprocess.rtfd.io",
+        "Download": "https://pypi.org/project/multiprocess/#files",
+        "Homepage": "https://github.com/uqfoundation/multiprocess",
+        "Source Code": "https://github.com/uqfoundation/multiprocess"
+      },
+      "source": "https://pypi.org/pypi/multiprocess/0.70.19/json",
+      "version": "0.70.19"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "narwhals",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/narwhals-dev/narwhals/issues",
+        "Documentation": "https://narwhals-dev.github.io/narwhals/",
+        "Homepage": "https://github.com/narwhals-dev/narwhals",
+        "Repository": "https://github.com/narwhals-dev/narwhals"
+      },
+      "source": "https://pypi.org/pypi/narwhals/2.29.0/json",
+      "version": "2.29.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "networkx",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/networkx/networkx/issues",
+        "Documentation": "https://networkx.org/documentation/stable/",
+        "Homepage": "https://networkx.org/",
+        "Source Code": "https://github.com/networkx/networkx"
+      },
+      "source": "https://pypi.org/pypi/networkx/3.6.1/json",
+      "version": "3.6.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "project_urls": {
+        "documentation": "https://numpy.org/doc/",
+        "download": "https://pypi.org/project/numpy/#files",
+        "homepage": "https://numpy.org",
+        "release notes": "https://numpy.org/doc/stable/release",
+        "source": "https://github.com/numpy/numpy",
+        "tracker": "https://github.com/numpy/numpy/issues"
+      },
+      "source": "https://pypi.org/pypi/numpy/2.4.6/json",
+      "version": "2.4.6"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cublas",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cublas/13.4.1.3/json",
+      "version": "13.4.1.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "name": "nvidia-cuda-cccl",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cuda-cccl/13.3.5.0.6/json",
+      "version": "13.3.5.0.6"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cuda-cupti",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cuda-cupti/13.2.86/json",
+      "version": "13.2.86"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cuda-nvrtc",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cuda-nvrtc/13.2.86/json",
+      "version": "13.2.86"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cuda-runtime",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cuda-runtime/13.2.86/json",
+      "version": "13.2.86"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cudnn-cu13",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cudnn-cu13/9.26.0.51/json",
+      "version": "9.26.0.51"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cufft",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cufft/12.2.0.57/json",
+      "version": "12.2.0.57"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cufile",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cufile/1.17.1.22/json",
+      "version": "1.17.1.22"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cusolver",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cusolver/12.2.0.11/json",
+      "version": "12.2.0.11"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cusparse",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cusparse/12.7.10.12/json",
+      "version": "12.7.10.12"
+    },
+    {
+      "declared_license_first_line": [
+        "NVIDIA Proprietary Software"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-cusparselt-cu13",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cusparselt"
+      },
+      "source": "https://pypi.org/pypi/nvidia-cusparselt-cu13/0.8.1/json",
+      "version": "0.8.1"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-3-Clause"
+      ],
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "license_expression": null,
+      "name": "nvidia-nccl-cu12",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-nccl-cu12/2.27.7/json",
+      "version": "2.27.7"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-nccl-cu13",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-nccl-cu13/2.30.7/json",
+      "version": "2.30.7"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "name": "nvidia-nvjitlink",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-nvjitlink/13.5.37/json",
+      "version": "13.5.37"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-nvshmem-cu13",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-nvshmem-cu13/3.7.2/json",
+      "version": "3.7.2"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "nvidia-nvtx",
+      "project_urls": {
+        "Homepage": "https://developer.nvidia.com/cuda-zone"
+      },
+      "source": "https://pypi.org/pypi/nvidia-nvtx/13.2.86/json",
+      "version": "13.2.86"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "name": "packaging",
+      "project_urls": {
+        "Documentation": "https://packaging.pypa.io/",
+        "Source": "https://github.com/pypa/packaging"
+      },
+      "source": "https://pypi.org/pypi/packaging/26.3/json",
+      "version": "26.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "pandas",
+      "project_urls": {
+        "changelog": "https://pandas.pydata.org/docs/whatsnew/index.html",
+        "documentation": "https://pandas.pydata.org/docs/",
+        "funding": "https://opencollective.com/pandas",
+        "homepage": "https://pandas.pydata.org",
+        "issues": "https://github.com/pandas-dev/pandas/issues",
+        "source": "https://github.com/pandas-dev/pandas"
+      },
+      "source": "https://pypi.org/pypi/pandas/3.1.1/json",
+      "version": "3.1.1"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "peft",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/peft"
+      },
+      "source": "https://pypi.org/pypi/peft/0.22.0/json",
+      "version": "0.22.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT-CMU",
+      "name": "pillow",
+      "project_urls": {
+        "Changelog": "https://github.com/python-pillow/Pillow/releases",
+        "Documentation": "https://pillow.readthedocs.io",
+        "Funding": "https://tidelift.com/lifter/search/pypi/pillow",
+        "Homepage": "https://python-pillow.org",
+        "Mastodon": "https://fosstodon.org/@pillow",
+        "Release notes": "https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
+        "Security": "https://pillow.readthedocs.io/en/stable/handbook/security.html",
+        "Source": "https://github.com/python-pillow/Pillow"
+      },
+      "source": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "version": "13.0.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "pip",
+      "project_urls": {
+        "Changelog": "https://pip.pypa.io/en/stable/news/",
+        "Documentation": "https://pip.pypa.io",
+        "Homepage": "https://pip.pypa.io/",
+        "Source": "https://github.com/pypa/pip"
+      },
+      "source": "https://pypi.org/pypi/pip/26.3/json",
+      "version": "26.3"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "pluggy",
+      "project_urls": null,
+      "source": "https://pypi.org/pypi/pluggy/1.6.0/json",
+      "version": "1.6.0"
+    },
+    {
+      "declared_license_first_line": [
+        "3-Clause BSD License"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "protobuf",
+      "project_urls": {
+        "Homepage": "https://developers.google.com/protocol-buffers/"
+      },
+      "source": "https://pypi.org/pypi/protobuf/7.36.2/json",
+      "version": "7.36.2"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-3-Clause"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "psutil",
+      "project_urls": {
+        "Homepage": "https://github.com/giampaolo/psutil"
+      },
+      "source": "https://pypi.org/pypi/psutil/7.2.2/json",
+      "version": "7.2.2"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "name": "pyarrow",
+      "project_urls": {
+        "Documentation": "https://arrow.apache.org/docs/python",
+        "Homepage": "https://arrow.apache.org/",
+        "Issues": "https://github.com/apache/arrow/issues",
+        "Repository": "https://github.com/apache/arrow"
+      },
+      "source": "https://pypi.org/pypi/pyarrow/26.0.1/json",
+      "version": "26.0.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "pydantic",
+      "project_urls": {
+        "Changelog": "https://pydantic.dev/docs/validation/latest/get-started/changelog/",
+        "Documentation": "https://pydantic.dev/docs/validation/latest/get-started/",
+        "Funding": "https://github.com/sponsors/samuelcolvin",
+        "Homepage": "https://github.com/pydantic/pydantic",
+        "Source": "https://github.com/pydantic/pydantic"
+      },
+      "source": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "version": "2.14.4"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "pydantic-core",
+      "project_urls": {
+        "Funding": "https://github.com/sponsors/samuelcolvin",
+        "Homepage": "https://github.com/pydantic",
+        "Source": "https://github.com/pydantic/pydantic/tree/main/pydantic-core"
+      },
+      "source": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+      "version": "2.50.5"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-2-Clause",
+      "name": "pygments",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/pygments/pygments/issues",
+        "Changelog": "https://github.com/pygments/pygments/blob/master/CHANGES",
+        "Documentation": "https://pygments.org/docs",
+        "Homepage": "https://pygments.org",
+        "Source": "https://github.com/pygments/pygments"
+      },
+      "source": "https://pypi.org/pypi/pygments/2.21.0/json",
+      "version": "2.21.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "pyparsing",
+      "project_urls": {
+        "Documentation": "https://pyparsing-docs.readthedocs.io/en/latest/",
+        "Homepage": "https://github.com/pyparsing/pyparsing/",
+        "Source": "https://github.com/pyparsing/pyparsing.git"
+      },
+      "source": "https://pypi.org/pypi/pyparsing/3.3.3/json",
+      "version": "3.3.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "pytest",
+      "project_urls": {
+        "Changelog": "https://docs.pytest.org/en/stable/changelog.html",
+        "Contact": "https://docs.pytest.org/en/stable/contact.html",
+        "Funding": "https://docs.pytest.org/en/stable/sponsor.html",
+        "Homepage": "https://docs.pytest.org/en/latest/",
+        "Source": "https://github.com/pytest-dev/pytest",
+        "Tracker": "https://github.com/pytest-dev/pytest/issues"
+      },
+      "source": "https://pypi.org/pypi/pytest/9.1.1/json",
+      "version": "9.1.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "python-dateutil",
+      "project_urls": {
+        "Documentation": "https://dateutil.readthedocs.io/en/stable/",
+        "Homepage": "https://github.com/dateutil/dateutil",
+        "Source": "https://github.com/dateutil/dateutil"
+      },
+      "source": "https://pypi.org/pypi/python-dateutil/4.0.0/json",
+      "version": "4.0.0"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "pyyaml",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/yaml/pyyaml/issues",
+        "CI": "https://github.com/yaml/pyyaml/actions",
+        "Documentation": "https://pyyaml.org/wiki/PyYAMLDocumentation",
+        "Download": "https://pypi.org/project/PyYAML/",
+        "Homepage": "https://pyyaml.org/",
+        "Mailing lists": "http://lists.sourceforge.net/lists/listinfo/yaml-core",
+        "Source Code": "https://github.com/yaml/pyyaml"
+      },
+      "source": "https://pypi.org/pypi/pyyaml/6.0.3/json",
+      "version": "6.0.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND CNRI-Python",
+      "name": "regex",
+      "project_urls": {
+        "Homepage": "https://github.com/mrabarnett/mrab-regex"
+      },
+      "source": "https://pypi.org/pypi/regex/2026.11.25/json",
+      "version": "2026.11.25"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache-2.0"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "requests",
+      "project_urls": {
+        "Documentation": "https://requests.readthedocs.io",
+        "Source": "https://github.com/psf/requests"
+      },
+      "source": "https://pypi.org/pypi/requests/2.34.2/json",
+      "version": "2.34.2"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_expression": null,
+      "name": "rich",
+      "project_urls": {
+        "Documentation": "https://rich.readthedocs.io/en/latest/",
+        "Homepage": "https://github.com/Textualize/rich"
+      },
+      "source": "https://pypi.org/pypi/rich/15.0.0/json",
+      "version": "15.0.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "safetensors",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/safetensors",
+        "Source": "https://github.com/huggingface/safetensors"
+      },
+      "source": "https://pypi.org/pypi/safetensors/0.8.0/json",
+      "version": "0.8.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "scikit-learn",
+      "project_urls": {
+        "download": "https://pypi.org/project/scikit-learn/#files",
+        "homepage": "https://scikit-learn.org",
+        "release notes": "https://scikit-learn.org/stable/whats_new",
+        "source": "https://github.com/scikit-learn/scikit-learn",
+        "tracker": "https://github.com/scikit-learn/scikit-learn/issues"
+      },
+      "source": "https://pypi.org/pypi/scikit-learn/1.9.1/json",
+      "version": "1.9.1"
+    },
+    {
+      "declared_license_first_line": [
+        "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "scipy",
+      "project_urls": {
+        "documentation": "https://docs.scipy.org/doc/scipy/",
+        "download": "https://github.com/scipy/scipy/releases",
+        "homepage": "https://scipy.org/",
+        "source": "https://github.com/scipy/scipy",
+        "tracker": "https://github.com/scipy/scipy/issues"
+      },
+      "source": "https://pypi.org/pypi/scipy/1.17.1/json",
+      "version": "1.17.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "name": "sentence-transformers",
+      "project_urls": {
+        "Homepage": "https://www.SBERT.net",
+        "Repository": "https://github.com/huggingface/sentence-transformers/"
+      },
+      "source": "https://pypi.org/pypi/sentence-transformers/6.3.0/json",
+      "version": "6.3.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0",
+      "name": "sentencepiece",
+      "project_urls": {
+        "Homepage": "https://github.com/google/sentencepiece"
+      },
+      "source": "https://pypi.org/pypi/sentencepiece/0.2.3/json",
+      "version": "0.2.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "setuptools",
+      "project_urls": {
+        "Changelog": "https://setuptools.pypa.io/en/stable/history.html",
+        "Documentation": "https://setuptools.pypa.io/",
+        "Source": "https://github.com/pypa/setuptools"
+      },
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "version": "84.2.1"
+    },
+    {
+      "declared_license_first_line": [
+        "ISC License"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: ISC License (ISCL)"
+      ],
+      "license_expression": null,
+      "name": "shellingham",
+      "project_urls": {
+        "Homepage": "https://github.com/sarugaku/shellingham"
+      },
+      "source": "https://pypi.org/pypi/shellingham/1.5.4/json",
+      "version": "1.5.4"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_expression": null,
+      "name": "sympy",
+      "project_urls": {
+        "Homepage": "https://sympy.org",
+        "Source": "https://github.com/sympy/sympy"
+      },
+      "source": "https://pypi.org/pypi/sympy/1.14.0/json",
+      "version": "1.14.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "BSD-3-Clause",
+      "name": "threadpoolctl",
+      "project_urls": {
+        "homepage": "https://github.com/joblib/threadpoolctl"
+      },
+      "source": "https://pypi.org/pypi/threadpoolctl/3.8.0/json",
+      "version": "3.8.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "tokenizers",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/tokenizers",
+        "Source": "https://github.com/huggingface/tokenizers"
+      },
+      "source": "https://pypi.org/pypi/tokenizers/0.23.3/json",
+      "version": "0.23.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "name": "torch",
+      "project_urls": {
+        "Documentation": "https://pytorch.org/docs",
+        "Forum": "https://discuss.pytorch.org",
+        "Homepage": "https://pytorch.org",
+        "Issue Tracker": "https://github.com/pytorch/pytorch/issues",
+        "Repository": "https://github.com/pytorch/pytorch"
+      },
+      "source": "https://pypi.org/pypi/torch/2.14.1/json",
+      "version": "2.14.1"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "name": "torch",
+      "project_urls": {
+        "Documentation": "https://pytorch.org/docs",
+        "Forum": "https://discuss.pytorch.org",
+        "Homepage": "https://pytorch.org",
+        "Issue Tracker": "https://github.com/pytorch/pytorch/issues",
+        "Repository": "https://github.com/pytorch/pytorch"
+      },
+      "source": "https://pypi.org/pypi/torch/2.15.0/json",
+      "version": "2.15.0"
+    },
+    {
+      "declared_license_first_line": [
+        "MPL-2.0 AND MIT"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "tqdm",
+      "project_urls": {
+        "changelog": "https://tqdm.github.io/releases",
+        "homepage": "https://tqdm.github.io",
+        "repository": "https://github.com/tqdm/tqdm",
+        "wiki": "https://github.com/tqdm/tqdm/wiki"
+      },
+      "source": "https://pypi.org/pypi/tqdm/4.70.1/json",
+      "version": "4.70.1"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache 2.0 License"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "transformers",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/transformers"
+      },
+      "source": "https://pypi.org/pypi/transformers/5.18.0/json",
+      "version": "5.18.0"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache 2.0 License"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "transformers",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/transformers"
+      },
+      "source": "https://pypi.org/pypi/transformers/5.24.0/json",
+      "version": "5.24.0"
+    },
+    {
+      "declared_license_first_line": [
+        "MIT"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "triton",
+      "project_urls": {
+        "Homepage": "https://github.com/triton-lang/triton/"
+      },
+      "source": "https://pypi.org/pypi/triton/3.9.0/json",
+      "version": "3.9.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "truststore",
+      "project_urls": {
+        "Documentation": "https://truststore.readthedocs.io",
+        "Source": "https://github.com/sethmlarson/truststore"
+      },
+      "source": "https://pypi.org/pypi/truststore/0.10.5/json",
+      "version": "0.10.5"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "typer",
+      "project_urls": {
+        "Changelog": "https://typer.tiangolo.com/release-notes/",
+        "Documentation": "https://typer.tiangolo.com",
+        "Homepage": "https://github.com/fastapi/typer",
+        "Issues": "https://github.com/fastapi/typer/issues",
+        "Repository": "https://github.com/fastapi/typer"
+      },
+      "source": "https://pypi.org/pypi/typer/0.29.3/json",
+      "version": "0.29.3"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "PSF-2.0",
+      "name": "typing-extensions",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/python/typing_extensions/issues",
+        "Changes": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+        "Documentation": "https://typing-extensions.readthedocs.io/",
+        "Home": "https://github.com/python/typing_extensions",
+        "Q & A": "https://github.com/python/typing/discussions",
+        "Repository": "https://github.com/python/typing_extensions"
+      },
+      "source": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "version": "4.16.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "typing-inspection",
+      "project_urls": {
+        "Changelog": "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md",
+        "Documentation": "https://pydantic.github.io/typing-inspection/dev/",
+        "Homepage": "https://github.com/pydantic/typing-inspection",
+        "Source": "https://github.com/pydantic/typing-inspection"
+      },
+      "source": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "version": "0.4.5"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache-2.0"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "tzdata",
+      "project_urls": {
+        "Bug Reports": "https://github.com/python/tzdata/issues",
+        "Documentation": "https://tzdata.python.org",
+        "Homepage": "https://github.com/python/tzdata",
+        "Source": "https://github.com/python/tzdata"
+      },
+      "source": "https://pypi.org/pypi/tzdata/2026.6/json",
+      "version": "2026.6"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "urllib3",
+      "project_urls": {
+        "Changelog": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+        "Code": "https://github.com/urllib3/urllib3",
+        "Documentation": "https://urllib3.readthedocs.io",
+        "Issue tracker": "https://github.com/urllib3/urllib3/issues",
+        "Security policy": "https://urllib3.readthedocs.io/en/latest/security.html"
+      },
+      "source": "https://pypi.org/pypi/urllib3/2.8.0/json",
+      "version": "2.8.0"
+    },
+    {
+      "declared_license_first_line": [],
+      "license_classifiers": [],
+      "license_expression": "MIT",
+      "name": "wheel",
+      "project_urls": {
+        "Changelog": "https://wheel.readthedocs.io/en/stable/news.html",
+        "Documentation": "https://wheel.readthedocs.io/",
+        "Issue Tracker": "https://github.com/pypa/wheel/issues",
+        "Source": "https://github.com/pypa/wheel"
+      },
+      "source": "https://pypi.org/pypi/wheel/0.46.3/json",
+      "version": "0.46.3"
+    },
+    {
+      "declared_license_first_line": [
+        "Apache-2.0"
+      ],
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_expression": null,
+      "name": "xgboost",
+      "project_urls": {
+        "documentation": "https://xgboost.readthedocs.io/en/stable/",
+        "repository": "https://github.com/dmlc/xgboost"
+      },
+      "source": "https://pypi.org/pypi/xgboost/3.2.0/json",
+      "version": "3.2.0"
+    },
+    {
+      "declared_license_first_line": [
+        "BSD-2-Clause"
+      ],
+      "license_classifiers": [],
+      "license_expression": null,
+      "name": "xxhash",
+      "project_urls": {
+        "Homepage": "https://github.com/ifduyue/python-xxhash"
+      },
+      "source": "https://pypi.org/pypi/xxhash/4.1.0/json",
+      "version": "4.1.0"
+    }
+  ],
+  "inputs": [
+    "docs/step8/audited-core-analysis-learned.txt",
+    "docs/step8/audited-llm-pypi-releases.txt",
+    "requirements/semantic-macos-py311.txt"
+  ],
+  "review_date": "2026-11-28",
+  "schema": "verify-repair-license-metadata-v1",
+  "scope": "PyPI metadata for exact pinned package releases; CUDA-local Torch maps to PyPI base release, not bundled binary licenses"
+}

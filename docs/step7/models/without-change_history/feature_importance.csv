@@ -1,0 +1,16 @@
+feature,gain
+total_accesses,29.48733139038086
+decayed_accesses,27.802677154541016
+access_rate_per_second,0.0
+recency_seconds,45.685176849365234
+accesses_since_change,21.270627975463867
+fact_count,27.098575592041016
+parent_count,0.0
+child_count,0.0
+summary_chars,29.339075088500977
+verify_cost,0.0
+repair_cost,0.0
+budget_enabled,0.0
+budget_remaining,0.0
+budget_capacity,0.0
+budget_window_seconds,0.0

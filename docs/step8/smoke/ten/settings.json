@@ -1,0 +1,90 @@
+{
+  "format": "artifact-smoke-settings-v1",
+  "learned_config": {
+    "half_life_seconds": 3600.0,
+    "horizon_seconds": 3600.0,
+    "min_accesses": 3,
+    "min_episode_accesses": 2,
+    "trust_margin": 1.0
+  },
+  "learned_predictor": "docs/step7/frozen/manifest.json",
+  "learned_predictor_id": "54a22cf35522726f8add2e1d83646cebc5c52523a3aaa847675359128f9ca1c9",
+  "llm": {
+    "enabled": false,
+    "prompt_bundle_sha256": "281994eeec1ca52c94ff68c7df0abe95ed8499c206e590fbe4c4ee6a6ca694a3",
+    "prompt_version": "llm-prompts-v6"
+  },
+  "policies": [
+    "verify-only",
+    "eager-refresh",
+    "repair-on-first-access",
+    "periodic-refresh",
+    "oldest-first",
+    "p1",
+    "p2",
+    "periodic-refresh-stale",
+    "p3",
+    "p3-hedged"
+  ],
+  "purpose": "artifact-audit development smoke; no held-out evaluation",
+  "replay": {
+    "budget_oracle_method": "exact-milp",
+    "budget_units": 10.0,
+    "budget_window_seconds": 3600.0,
+    "cost_profile": null,
+    "cost_unit": "nominal accounting units",
+    "measure_latency": false,
+    "mode": "deterministic",
+    "prediction": {
+      "half_life_seconds": 3600.0,
+      "horizon_seconds": 86400.0,
+      "min_accesses": 3
+    },
+    "queue_order": "predicted-savings",
+    "refresh_interval_events": 10,
+    "repair_cost": 5.0,
+    "repair_slots_per_tick": 1,
+    "retrieval": "keyword",
+    "stale_penalty": 10.0,
+    "verify_cost": 1.0
+  },
+  "workload": {
+    "burst_minutes": 10.0,
+    "change_mix": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "changes_per_memory": 2.0,
+    "cold_queries": [
+      0,
+      2
+    ],
+    "demand_mode": "stable",
+    "exception_hours": 0.2,
+    "facts_per_summary": [
+      1,
+      4
+    ],
+    "fan_out": 2,
+    "group_counts": [
+      4,
+      4,
+      4
+    ],
+    "horizon_hours": 2.0,
+    "hot_queries": [
+      11,
+      13
+    ],
+    "num_memories": 12,
+    "num_phases": 2,
+    "seed": 8801,
+    "shared_fact_rate": 0.25,
+    "warm_queries": [
+      3,
+      5
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# Only manually dispatched integration jobs use these preprovisioned runners.
+self-hosted-runner:
+  labels:
+    - verify-repair-semantic
+    - verify-repair-llm

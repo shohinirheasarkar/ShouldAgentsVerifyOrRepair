@@ -1,0 +1,1 @@
+{"schema":"verify-repair-pip-audit-coverage-v1","strict_exit_code":1,"strict_error":"torch2.15.0+cu132 is not found on PyPI","replacement_audit":"pip-audit-llm-pypi-releases.json","coverage_limitation":"The PyPI torch2.15.0 advisory mapping does not audit the cu132 wheel or bundled CUDA libraries."}

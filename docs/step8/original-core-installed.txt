@@ -1,0 +1,12 @@
+# Original local environment inventory; retained to explain baseline findings.
+PyYAML==6.0.3
+Pygments==2.21.0
+iniconfig==2.3.0
+numpy==2.4.6
+packaging==26.3
+pip==24.0
+pluggy==1.6.0
+pytest==9.1.1
+scipy==1.17.1
+setuptools==79.0.1
+xgboost==3.2.0

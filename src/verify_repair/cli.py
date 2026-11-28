@@ -11,6 +11,8 @@ from verify_repair.demand import PredictionConfig
 from verify_repair.experiments import (
     DEFAULT_STALE_PENALTY,
     POLICY_NAMES,
+    LEARNED_POLICY_NAMES,
+    SUPPORTED_POLICY_NAMES,
     RESULT_FIELDS,
     make_policy,
     read_rows,
@@ -70,7 +72,7 @@ def _add_run_arguments(
 ) -> None:
     run.add_argument(
         "--policy",
-        choices=POLICY_NAMES,
+        choices=SUPPORTED_POLICY_NAMES,
         required=True,
     )
 
@@ -103,6 +105,7 @@ def _add_run_arguments(
                      help="P2 rolling forecast horizon (default: 86400 seconds)")
     run.add_argument("--p2-min-accesses", type=int,
                      help="P2 minimum completed accesses for a confident estimate (default: 3)")
+    _add_p3_arguments(run)
 
     run.add_argument(
         "--jsonl",
@@ -156,6 +159,36 @@ def _add_run_arguments(
         help="write model/runtime/quantization/hardware/prompt manifest JSON (--mode llm)",
     )
 
+
+
+def _add_p3_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--p3-model", type=Path,
+                        help="frozen p3-model-v1 manifest (required for p3/p3-hedged)")
+    parser.add_argument("--p3-trust-margin", type=float,
+                        help="hedged P3 forecast savings margin (default: frozen model setting)")
+
+
+def _load_p3_options(args, names):
+    """Load a predictor once; reject unused options before writing any output."""
+    if args.p3_trust_margin is not None and "p3-hedged" not in names:
+        raise ValueError("--p3-trust-margin requires p3-hedged")
+    uses_p3 = bool(set(names) & set(LEARNED_POLICY_NAMES))
+    if args.p3_model is not None and not uses_p3:
+        raise ValueError("--p3-model requires p3 or p3-hedged")
+    if not uses_p3:
+        return None
+    if args.p3_model is None:
+        raise ValueError("P3 policies require --p3-model")
+    from verify_repair.learned_demand import XGBoostDemandPredictor
+    predictor = XGBoostDemandPredictor.load(args.p3_model)
+    for flag in ("jsonl", "answers_jsonl", "save_llm_manifest", "output"):
+        output = getattr(args, flag, None)
+        if output is None:
+            continue
+        for source in (predictor.manifest_path, predictor.model_path):
+            if output.resolve() == source or (output.exists() and output.samefile(source)):
+                raise ValueError(f"--{flag.replace('_', '-')} must differ from the predictor inputs")
+    return predictor
 
 
 def _add_budget_arguments(parser: argparse.ArgumentParser) -> None:
@@ -213,7 +246,7 @@ def main(argv: list[str] | None = None) -> None:
     experiment = sub.add_parser("run-experiment",
                                 help="replay saved workloads under several policies and costs; write CSV")
     experiment.add_argument("--workload", type=Path, nargs="+", required=True)
-    experiment.add_argument("--policies", nargs="+", choices=POLICY_NAMES,
+    experiment.add_argument("--policies", nargs="+", choices=SUPPORTED_POLICY_NAMES,
                             help="default: every policy that applies to each workload's format")
     experiment.add_argument("--verify-cost", type=float, default=1.0, help="nominal cost per verification")
     experiment.add_argument("--repair-costs", type=float, nargs="+", default=[5.0],
@@ -223,6 +256,7 @@ def main(argv: list[str] | None = None) -> None:
     experiment.add_argument("--stale-penalty", type=float, default=DEFAULT_STALE_PENALTY,
                             help="λ: cost charged per answer that used a stale source (default: 10)")
     _add_budget_arguments(experiment)
+    _add_p3_arguments(experiment)
     experiment.add_argument("--budget-oracle", choices=(EXACT, GREEDY), default=EXACT,
                             help="budget-aware reference; greedy is a heuristic, not a lower bound")
     experiment.add_argument("--measure-latency", action="store_true",
@@ -243,11 +277,14 @@ def main(argv: list[str] | None = None) -> None:
             if any(args.output.resolve() == path.resolve() for path in args.workload):
                 raise ValueError("--output must differ from the input workloads")
             cost_pairs = [(args.verify_cost, cost) for cost in args.repair_costs]
+            learned_predictor = _load_p3_options(args, args.policies or POLICY_NAMES)
             # Validate every setting before creating the output file.
             for pair in cost_pairs:
                 replace(RunConfig(), verify_cost_units=pair[0], repair_cost_units=pair[1])
             for name in args.policies or POLICY_NAMES:
-                make_policy(name, args.refresh_interval_events, args.repair_slots_per_tick)
+                make_policy(name, args.refresh_interval_events, args.repair_slots_per_tick,
+                            learned_predictor=learned_predictor,
+                            p3_trust_margin=args.p3_trust_margin)
             if args.stale_penalty < 0:
                 raise ValueError("--stale-penalty must be nonnegative")
             cost_profile = None
@@ -263,6 +300,7 @@ def main(argv: list[str] | None = None) -> None:
                 budget_units=args.budget, budget_window_seconds=args.budget_window_seconds,
                 queue_order=args.queue_order, budget_oracle_method=args.budget_oracle,
                 cost_profile=cost_profile,
+                learned_predictor=learned_predictor, p3_trust_margin=args.p3_trust_margin,
             ), RESULT_FIELDS)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
@@ -321,6 +359,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     try:
+        learned_predictor = _load_p3_options(args, [args.policy])
         prediction_options = {
             "half_life_seconds": args.p2_half_life_seconds,
             "horizon_seconds": args.p2_horizon_seconds,
@@ -367,6 +406,7 @@ def main(argv: list[str] | None = None) -> None:
             PredictionConfig(**{
                 key: value for key, value in prediction_options.items() if value is not None
             }) if args.policy == "p2" else None,
+            learned_predictor=learned_predictor, p3_trust_margin=args.p3_trust_margin,
         )
         if args.command == "run-synthetic":
             for out_path, flag in (

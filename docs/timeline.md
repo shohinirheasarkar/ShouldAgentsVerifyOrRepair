@@ -21,7 +21,7 @@ Status key: **Done** · **Partial** · **Not started**
 | 8–9 | 10K generator, P1, P2, oracle and regret, midterm report | Done |
 | 10 | Repair budget, budget-aware oracle, evolving workloads, stale-use Periodic Refresh | Done (post-midterm Steps 1–4) |
 | 11 | LLM VERIFY/REPAIR, measured costs, cost replay, semantic dirty-bit check | Done with v6 pilot (job 24312071); independent teammate review signed by Arik |
-| 12 | P3 on held-out and shifted traces; artifact audit | Partial: prompt-injection test done; P3, CI, `pip-audit` remaining |
+| 12 | P3 on held-out and shifted traces; artifact audit | Partial: P3 development complete; audit tooling/evidence prepared; held-out evaluation and teammate reproduction remain |
 | 13–14 | LongMemEval subset, 100K cost replay, multi-seed evaluation, paper draft | Not started |
 | 15 | Final paper and presentation | Not started |
 
@@ -107,7 +107,7 @@ savings lowers cost by up to 21%.
 | Synthetic generator | d = 1–20 facts per summary; GPT-4o-mini text | d = 1–6 in the saved and evaluation traces (generator default 3); template text (no hosted API) |
 | Synthetic retrieval | Hybrid BGE-M3 search | Keyword search with unique entity names (isolates the policy) |
 | LLM in the loop | At 10K | Opt-in, toy and small scale; larger runs will replay measured costs |
-| Testing | pytest on every commit via GitHub Actions | pytest locally; no CI workflow yet |
+| Testing | pytest on every commit via GitHub Actions | Python 3.11 core/smoke workflows added; hosted execution awaits push; cached live models are manual opt-in |
 
 ## Next steps
 
@@ -129,12 +129,19 @@ savings lowers cost by up to 21%.
 
 ### Week 14
 
-- [ ] **Step 7: hedged P3.** Learned demand predictor (gradient-boosted
-      trees) trained on separate seeds, with a fallback to P1; should fix
-      P2's carry-over problem from earlier episodes.
-- [ ] Semantic dirty-bit check (flag precision) at toy or 1K scale.
+- [x] **Step 7: P3 and hedged P3.** CPU XGBoost trained on separate seeds,
+      causal feature/label export, P1 fallback/trust gates, fixed splits,
+      development ablations, and frozen settings are in
+      [docs/step7/](step7/README.md). Repeated studies matched on non-timing
+      outputs; 974 core tests passed. P3's development budget failure and
+      P2's lower costs are retained. Test/unseen-shift traces remain unscored
+      for final-plan Step 9; no carry-over fix or held-out win is established.
+- [x] Semantic dirty-bit check (flag precision) at toy/1K scale; signed Step 6 v6 review above.
 - [ ] LongMemEval knowledge-update subset (answer quality), if time allows.
-- [ ] Artifact audit: GitHub Actions CI, `pip-audit`, secrets check.
+- [ ] **Step 8 artifact audit:** CI, pinned environments, replay/plot smoke,
+      vulnerability/secret/license checks, and repository audit package are in
+      [docs/step8/](step8/README.md). Teammate reproduction and owner license
+      decision remain; agent reproduction is recorded separately.
 - [ ] Paper draft, extending `docs/midterm/midterm_report.tex`.
 
 ### Week 15
@@ -150,9 +157,9 @@ savings lowers cost by up to 21%.
 | 1 | Synthetic generator with control over change types and query frequency | Done (synthetic-v2) |
 | 1 | P1 and P2 versus baselines at 10K, with cost and p95 latency | Done (midterm) |
 | 2 (Week 15) | All baselines and the hindsight oracle with regret | Done |
-| 2 | Semantic dirty-bit check | Not started |
-| 2 | P3 with input analysis | Not started (Step 7) |
+| 2 | Semantic dirty-bit check | Done at toy/1K scale; v6 evidence and signed review in Step 6 |
+| 2 | P3 with input analysis | Step 7 development handoff done; held-out evaluation remains Step 9 |
 | 2 | Repair-budget experiments; stable vs. shifting workloads at 10K | Partial: 100-memory development results; 10K runs belong to final-plan Step 9 |
 | 2 | LongMemEval and RealTime QA answer quality | Not started (RealTime QA moved to stretch) |
-| 2 | 100K scaling; reproducible repository and final paper | Not started (needs Step 6 cost replay) |
+| 2 | 100K scaling; reproducible repository and final paper | Audit reproducibility package prepared; 100K and final paper remain later steps |
 | 3 (stretch) | 1M cost-replay, hedged P3 under adversarial shift, public trace release | Not started |

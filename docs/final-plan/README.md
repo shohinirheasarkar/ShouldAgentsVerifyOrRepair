@@ -174,30 +174,65 @@ independent teammate review, including the 14-case dirty-bit audit.
 
 Add causal learned demand prediction and a robust fallback, ready for held-out comparisons.
 
-- [ ] **7.1** Export event-time feature rows from completed accesses: count/frequency/recency, correction history/type, time since correction, summary/dependency complexity, and available cost/budget estimates. Future accesses are labels only.
-- [ ] **7.2** Create disjoint train/dev/test and unseen-shift traces before fitting. Keep midterm seeds 1–5 as development data; fit preprocessing on training data only and test that changing a future suffix cannot change earlier features or actions.
-- [ ] **7.3** Train one XGBoost/LightGBM predictor; tune only on development traces. Save the feature schema, forecast horizon, dataset hashes, training seed, model, and selected settings.
-- [ ] **7.4** Implement fully trusting P3 and a hedged variant with an explicit P1 fallback/trust rule. Policies return actions and use the same engine budget enforcement.
-- [ ] **7.5** Test cold starts, bad high/low forecasts, corrections, repair, queueing, and budget denial. Record inference overhead and distinguish proven bounds from empirical robustness.
-- [ ] **7.6** Run development ablations for feature groups, no prediction, no hedge, and trust sensitivity. Save feature-importance and decision-cost analyses, then freeze predictor/policy settings for final tests.
+- [x] **7.1** Export event-time feature rows from completed accesses: count/frequency/recency, correction history/type, time since correction, summary/dependency complexity, and available cost/budget estimates. Future accesses are labels only.
+- [x] **7.2** Create disjoint train/dev/test and unseen-shift traces before fitting. Keep midterm seeds 1–5 as development data; fit preprocessing on training data only and test that changing a future suffix cannot change earlier features or actions.
+- [x] **7.3** Train one XGBoost/LightGBM predictor; tune only on development traces. Save the feature schema, forecast horizon, dataset hashes, training seed, model, and selected settings.
+- [x] **7.4** Implement fully trusting P3 and a hedged variant with an explicit P1 fallback/trust rule. Policies return actions and use the same engine budget enforcement.
+- [x] **7.5** Test cold starts, bad high/low forecasts, corrections, repair, queueing, and budget denial. Record inference overhead and distinguish proven bounds from empirical robustness.
+- [x] **7.6** Run development ablations for feature groups, no prediction, no hedge, and trust sensitivity. Save feature-importance and decision-cost analyses, then freeze predictor/policy settings for final tests.
 
 **Handoff:** Saved P3 model, both runnable policies, causal-feature tests, development ablations, and frozen settings. Step 8 checks the integrated artifact before final evaluation.
 
-**Code / reference:** `src/verify_repair/demand.py`; `src/verify_repair/policies/predicted_threshold.py`; `tests/test_prediction.py`.
+**Status (November 28, 2026):** Step 7 implementation and development handoff
+are complete in the working tree, without a commit/push or owner acceptance.
+The optional CPU XGBoost model uses causal numeric features and a fixed
+one-hour horizon, with future labels stopping at the next relevant change.
+Six train, four dev, four test, and two unseen-shift traces (60 memories each)
+were saved before fitting; test/shift traces remain unscored. The selected
+model has depth 4/64 rounds and hedge margin 1.0. All five feature variants,
+320 development comparison rows, feature importances, split/row hashes, and
+frozen settings are in [docs/step7/](../step7/README.md). Independent repeated
+studies matched on every non-wall-clock result. The final core suite passed
+(974 passed, 2 deselected), as did cached offline semantic checks. Agent
+review findings were resolved; human teammate reproduction remains Step 8.
+Development failures are retained: P3 loses to P1 under the tight measured
+budget, and P2 is cheaper than both learned variants on these seeds. No
+held-out superiority or general competitive bound is claimed.
+
+**Code / reference:** `src/verify_repair/learned_demand.py`;
+`src/verify_repair/p3_training.py`; `src/verify_repair/policies/learned_threshold.py`;
+`scripts/run_p3_study.py`; `docs/step7/validation.md`.
 
 ## Step 8 — Complete the artifact audit on the integrated implementation
 
 Make the implementation testable and reproducible before running the final experiments. Target: November 22, 2026.
 
-- [ ] **8.1** Add GitHub Actions for Python 3.11 core tests, covering new workload, budget, oracle, LLM-adapter, and causal-prediction regressions. Keep live model/semantic tests opt-in.
-- [ ] **8.2** Create reproducible core/analysis/model environments and document commands, model/prompt revisions, seeds, hardware, and artifact locations. Include a small complete replay from workload generation through a result plot.
-- [ ] **8.3** Run pip-audit, secrets/log checks, license review, and prompt-injection tests using malicious retrieved evidence. Record fixes and remaining findings.
-- [ ] **8.4** Run the full core suite, available optional integrations, and diff checks; obtain independent review of major changes and resolve required findings.
+- [x] **8.1** Add GitHub Actions for Python 3.11 core tests, covering new workload, budget, oracle, LLM-adapter, and causal-prediction regressions. Keep live model/semantic tests opt-in.
+- [x] **8.2** Create reproducible core/analysis/model environments and document commands, model/prompt revisions, seeds, hardware, and artifact locations. Include a small complete replay from workload generation through a result plot.
+- [x] **8.3** Run pip-audit, secrets/log checks, license review, and prompt-injection tests using malicious retrieved evidence. Record fixes and remaining findings.
+- [x] **8.4** Run the full core suite, available optional integrations, and diff checks; obtain independent review of major changes and resolve required findings.
 - [ ] **8.5** Have a teammate reproduce the smoke study from a clean checkout. Submit the artifact audit with code revision, reproduction steps, tables/figures, review evidence, and submission link.
 
 **Handoff:** A reviewed, reproducible integrated revision and the submitted audit package. Step 9 runs the primary held-out study on this implementation.
 
 **Code / reference:** `docs/artifact-audit.md`; `AGENTS.md`; `pyproject.toml`.
+
+**Status (November 28, 2026):** Implementation and repository audit delivery
+are complete; the owner selected [docs/artifact-audit.md](../artifact-audit.md)
+and [docs/step8/](../step8/README.md) as the package location. Python 3.11 CI
+and pinned profiles are added; hosted execution awaits commit/push. Final
+core suites passed on Python 3.11.16 (997 passed, one plotting-dependency
+skip, two optional markers deselected) and the clean pinned Python 3.11.14
+environment (998 passed, two deselected, including real plotting). Cached
+offline semantic integration and hybrid toy replay passed. Live CUDA LLM
+and newly resolved model profiles were not live-tested. Pip-audit reports,
+source/log scan, license inventory, malicious-evidence regressions, and
+review fixes are retained. The eight- and frozen ten-policy smoke runs
+reproduced from an isolated clone with every deterministic artifact matching.
+This is agent reproduction; **8.5 remains open until a human teammate
+reproduces from a clean committed checkout**. Repository licensing remains
+an owner decision. No held-out data were scored or Step 7 settings changed.
+See [validation](../step8/validation.md) and [security findings](../step8/security.md).
 
 ## Step 9 — Run the final 10K controlled experiments
 

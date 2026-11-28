@@ -86,6 +86,8 @@ class Simulator:
         llm_runtime_info: dict | None = None,
         cost_profile=None,
         llm_fallback: bool = False,
+        feature_observer=None,
+        learned_feature_config=None,
     ):
         """Set ``measure_latency`` to time each query from retrieval through
         query-time maintenance (and answer generation when ``answer_reader`` is
@@ -102,6 +104,11 @@ class Simulator:
         ``llm_fallback`` lets LLM operations that fail after their retries fall
         back to deterministic ones (see ``MaintenanceService``) and a failed
         reader answer become an abstention; fallbacks are logged.
+
+        ``feature_observer`` receives prior-only P3 feature rows after successful
+        retrieved-summary accesses. It is an evaluator/export hook; labels are
+        constructed separately after replay. ``learned_feature_config`` enables
+        collection without requiring a learned policy or optional model package.
         """
         self.ledger = ledger
         self.summaries = summaries
@@ -116,8 +123,26 @@ class Simulator:
         self.llm_runtime_info = dict(llm_runtime_info) if llm_runtime_info is not None else None
         self.cost_profile = cost_profile
         self.llm_fallback = llm_fallback
+        self.feature_observer = feature_observer
+        self.learned_predictor = getattr(policy, "learned_predictor", None)
+        policy_feature_config = getattr(policy, "learned_config", None)
+        if (policy_feature_config is not None and learned_feature_config is not None
+                and policy_feature_config != learned_feature_config):
+            raise ValueError("feature collection and P3 must use the same feature settings")
+        self.learned_feature_config = policy_feature_config or learned_feature_config
+        if feature_observer is not None and self.learned_feature_config is None:
+            raise ValueError("feature collection requires learned_feature_config")
+        self.learned_features = None
+        if self.learned_feature_config is not None:
+            from verify_repair.learned_demand import LearnedFeatureStore
+            self.learned_features = LearnedFeatureStore(summaries.db, self.learned_feature_config)
+        self._inference_ms: float | None = None
+        self._features_ms: float | None = None
         self._fact_counts: dict[str, int] = {}
         self.prediction_config = getattr(policy, "prediction_config", None)
+        if (self.prediction_config is not None and self.learned_feature_config is not None
+                and self.prediction_config.half_life_seconds != self.learned_feature_config.half_life_seconds):
+            raise ValueError("P2 and learned feature collection must use the same half-life")
         self.access_history = (
             AccessHistoryStore(summaries.db, self.prediction_config.half_life_seconds)
             if self.prediction_config is not None else None
@@ -184,17 +209,54 @@ class Simulator:
                                       self.config.seed, self._fact_count(summary_id))
 
     @contextmanager
-    def _track_access(self, summary_id: str, at_time: datetime) -> Iterator[DemandPrediction | None]:
+    def _track_access(self, summary_id: str, at_time: datetime, *, event=None,
+                      budget_state=None) -> Iterator[DemandPrediction | None]:
         """Supply a prior-only forecast and commit one observation with maintenance."""
-        if self.access_history is None:
+        self._inference_ms = None
+        self._features_ms = None
+        if self.access_history is None and self.learned_features is None:
             yield None
             return
+        observed_row = None
         try:
             with transaction(self.summaries.db):
-                prediction = predict_accesses(
-                    self.access_history.get(summary_id), at_time, self.prediction_config,
-                )
-                self.access_history.observe(summary_id, at_time)
+                prediction = None
+                if self.learned_features is not None:
+                    feature_started = time.perf_counter() if self.measure_latency else None
+                    features = self.learned_features.features(
+                        summary_id, at_time, self.config.verify_cost_units,
+                        self.config.repair_cost_units, budget_state,
+                    )
+                    if feature_started is not None:
+                        self._features_ms = (time.perf_counter() - feature_started) * 1000
+                    summary = self.summaries.get_summary(summary_id)
+                    if self.learned_predictor is not None and summary.is_stale:
+                        started = time.perf_counter() if self.measure_latency else None
+                        prediction = self.learned_predictor.predict(features)
+                        if started is not None:
+                            self._inference_ms = (time.perf_counter() - started) * 1000
+                    if self.feature_observer is not None:
+                        observed_row = {
+                            "event_id": event.event_id,
+                            "sequence_number": event.sequence_number,
+                            "timestamp": stamp(at_time),
+                            "summary_id": summary_id,
+                            "stale_episode_id": summary.stale_episode_id,
+                            "is_stale": summary.is_stale,
+                            "features": features,
+                        }
+                if self.access_history is not None:
+                    if self.learned_predictor is None:
+                        prediction = predict_accesses(
+                            self.access_history.get(summary_id), at_time, self.prediction_config,
+                        )
+                    self.access_history.observe(summary_id, at_time)
+                # Feature export can accompany P2 without double-counting history.
+                if self.learned_features is not None:
+                    if self.access_history is None:
+                        self.learned_features.observe_access(summary_id, at_time)
+                    else:
+                        self.learned_features.observe_access(summary_id, at_time, observe_history=False)
                 yield prediction
         except BaseException:
             # Also recover vectors if the outer access transaction fails after
@@ -202,6 +264,8 @@ class Simulator:
             if self._rebuild_semantic is not None:
                 self._rebuild_semantic()
             raise
+        if observed_row is not None:
+            self.feature_observer(observed_row)
 
     def run(
         self,
@@ -262,6 +326,10 @@ class Simulator:
         config_snapshot = asdict(self.config)
         if self.prediction_config is not None:
             config_snapshot["prediction"] = asdict(self.prediction_config)
+        if self.learned_predictor is not None:
+            config_snapshot["learned_prediction"] = self.policy.snapshot()
+        elif self.learned_feature_config is not None:
+            config_snapshot["learned_features"] = asdict(self.learned_feature_config)
         if self.budget is not None:
             config_snapshot["budget"] = self.budget.snapshot()
         if self.llm_config is not None:
@@ -453,6 +521,8 @@ class Simulator:
                             event.event_id,
                             event.timestamp,
                         )
+                        if self.learned_features is not None:
+                            self.learned_features.observe_change(affected, event.timestamp, "EXPIRY")
                 else:
                     with transaction(self.ledger.db):
                         if event.change_type == ChangeType.CORRECTION:
@@ -501,6 +571,8 @@ class Simulator:
                             event.event_id,
                             event.timestamp,
                         )
+                        if self.learned_features is not None:
+                            self.learned_features.observe_change(affected, event.timestamp, event.change_type)
 
                 result.corrections += 1
                 log(event)
@@ -607,7 +679,8 @@ class Simulator:
                         hit.summary_id
                     )
 
-                    with self._track_access(hit.summary_id, event.timestamp) as prediction:
+                    with self._track_access(hit.summary_id, event.timestamp, event=event,
+                                            budget_state=state) as prediction:
                         if summary.is_stale:
                             action = self.policy.on_stale_access(
                                 hit.summary_id,
@@ -696,6 +769,10 @@ class Simulator:
                     # Operation components are prefixed "verify_" / "repair_".
                     operation = verified if verified is not None else repaired
                     query_timing = {"retrieval": retrieval_ms}
+                    if self._features_ms is not None:
+                        query_timing["demand_features"] = self._features_ms
+                    if self._inference_ms is not None:
+                        query_timing["demand_inference"] = self._inference_ms
                     if operation is not None and operation.timing_ms:
                         prefix = "verify" if operation is verified else "repair"
                         query_timing.update({f"{prefix}_{k}": v for k, v in operation.timing_ms.items()})
