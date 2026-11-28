@@ -74,6 +74,12 @@ def initialize(db: sqlite3.Connection) -> None:
       decayed_accesses REAL NOT NULL CHECK(decayed_accesses >= 0 AND decayed_accesses <= total_accesses),
       half_life_seconds REAL NOT NULL CHECK(half_life_seconds > 0)
     );
+    CREATE TABLE IF NOT EXISTS summary_learned_history (
+      summary_id TEXT PRIMARY KEY REFERENCES summaries(summary_id),
+      accesses_since_change INTEGER NOT NULL DEFAULT 0 CHECK(accesses_since_change >= 0),
+      changes_seen INTEGER NOT NULL DEFAULT 0 CHECK(changes_seen >= 0),
+      last_change_at TEXT, last_change_type TEXT
+    );
     CREATE TABLE IF NOT EXISTS summary_slots (
       summary_id TEXT NOT NULL REFERENCES summaries(summary_id),
       slot_name TEXT NOT NULL, fact_id TEXT NOT NULL,

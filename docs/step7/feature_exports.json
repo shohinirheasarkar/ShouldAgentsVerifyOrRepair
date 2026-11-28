@@ -1,0 +1,155 @@
+{
+  "config": {
+    "half_life_seconds": 3600.0,
+    "horizon_seconds": 3600.0,
+    "min_accesses": 3,
+    "min_episode_accesses": 2,
+    "trust_margin": 1.0
+  },
+  "cost_profile": {
+    "profile_id": "llm-wall_ms-pilot2001",
+    "repair_estimate": 3321.450653572095,
+    "sha256": "06f9553411394762873c8bd39c07c6b35adcec1c22f67d340a5ac5cd9f76f738",
+    "unit": "wall_ms",
+    "verify_estimate": 885.9293653017548
+  },
+  "export_policy": "verify-only",
+  "exports": [
+    {
+      "censored_rows": 32,
+      "log_path": "logs/train-stable-seed7101.jsonl",
+      "log_sha256": "e96f0155d0dc3630fade34f4ffa6f0088d0399194438bbc35d2cffadec91d982",
+      "rows": 771,
+      "rows_path": "rows/train-stable-seed7101.jsonl",
+      "rows_sha256": "837c732ecdb36917e91ff4491965b2226b887c65b327bb3b74b6e936609afbd2",
+      "split": "train",
+      "training_eligible_rows": 508,
+      "workload_sha256": "cd6c835913ba5f19066cb3a98282c9761277e7cda0c70f1ff92fce84e61dfef9"
+    },
+    {
+      "censored_rows": 17,
+      "log_path": "logs/train-bursty-seed7101.jsonl",
+      "log_sha256": "8e83a8991c886c54a8af88090b979a0b32718d15e1fcd2243ec94b57682b6f7a",
+      "rows": 746,
+      "rows_path": "rows/train-bursty-seed7101.jsonl",
+      "rows_sha256": "475d0542d42ec924025752edaf4c4957da307442e04569ec7ceb89fc9a8949cb",
+      "split": "train",
+      "training_eligible_rows": 588,
+      "workload_sha256": "aebc02eaafbac0fe99f008d9311677af9a1f64b36d3e90c65dd527d565057c83"
+    },
+    {
+      "censored_rows": 31,
+      "log_path": "logs/train-stable-seed7102.jsonl",
+      "log_sha256": "a943a92910763d43df1c0c6ea883f62cccbb8dd47e814ecd12d3245016f91f1f",
+      "rows": 731,
+      "rows_path": "rows/train-stable-seed7102.jsonl",
+      "rows_sha256": "55accadaee4870283c015aa70e89dec35e93cc008cd52447295e8f35572bef8f",
+      "split": "train",
+      "training_eligible_rows": 440,
+      "workload_sha256": "ad98037ae13ffaa44fad137bc408a80eee5443e11af78381c686140da4d04d73"
+    },
+    {
+      "censored_rows": 15,
+      "log_path": "logs/train-bursty-seed7102.jsonl",
+      "log_sha256": "21bcfa33182ca42678a9181887aeabc8392a663eeeb0bb64b789d81624151940",
+      "rows": 759,
+      "rows_path": "rows/train-bursty-seed7102.jsonl",
+      "rows_sha256": "44c8f771b138c63c6fe39dea16fa707efb4d3fc0fe22a7d3f70e2061a0a59eb6",
+      "split": "train",
+      "training_eligible_rows": 582,
+      "workload_sha256": "a54b36db4311aa19dff3c27c727d9ea49e0d26f95d3d6c35c1c18bfef6d620e6"
+    },
+    {
+      "censored_rows": 27,
+      "log_path": "logs/train-stable-seed7103.jsonl",
+      "log_sha256": "78e9d5e8ad660bd03a2c3c704f94b9dfc89d32e87ffd2946cbd3b2ec90a96cba",
+      "rows": 661,
+      "rows_path": "rows/train-stable-seed7103.jsonl",
+      "rows_sha256": "7cfa00a9395cdef82b814a7fe2c9399d5dc4d2aa196e767751899155a6742d35",
+      "split": "train",
+      "training_eligible_rows": 367,
+      "workload_sha256": "358f6fbc6daa45784f331d8182a3e567aa71be55be82d78a50e55026bdbc98ad"
+    },
+    {
+      "censored_rows": 33,
+      "log_path": "logs/train-bursty-seed7103.jsonl",
+      "log_sha256": "63559428c2ccfbcc074a06b0b16740e6d01cc2ded009428af80b42132424759c",
+      "rows": 786,
+      "rows_path": "rows/train-bursty-seed7103.jsonl",
+      "rows_sha256": "3f4017febc1db711b0fac0841192e763070de97aefb26b56057a8762e08cc4ea",
+      "split": "train",
+      "training_eligible_rows": 477,
+      "workload_sha256": "eab9b681feb900d8f3b57ca85baa549e1926baa356ca67fd389fa3db6148478c"
+    },
+    {
+      "censored_rows": 32,
+      "log_path": "logs/dev-stable-seed7201.jsonl",
+      "log_sha256": "6dc987438c8c30f7f35a4c3c60f74b1562d6bfc1cb160e9cb9f9a6fb06dae674",
+      "rows": 766,
+      "rows_path": "rows/dev-stable-seed7201.jsonl",
+      "rows_sha256": "b8ad7c862ee1acf9f869c0fcc0aae02e0de37eb7f48f668c21ece36645d00ce2",
+      "split": "dev",
+      "training_eligible_rows": 444,
+      "workload_sha256": "45ea16758c4fabdd42f51935842e4751e52758f5c4bb707fa05716f13da890e6"
+    },
+    {
+      "censored_rows": 36,
+      "log_path": "logs/dev-bursty-seed7201.jsonl",
+      "log_sha256": "03c07abe24d5aca61dad7be9607f3a053b114e7a476c793cc05997719ad2c028",
+      "rows": 837,
+      "rows_path": "rows/dev-bursty-seed7201.jsonl",
+      "rows_sha256": "6a1c275428e347c45c1ebb1e44c7a9d11c8f50893145bd3b7679aff8ebde5c59",
+      "split": "dev",
+      "training_eligible_rows": 514,
+      "workload_sha256": "619bc785c43401aae2836a135786dd28f96e1cd0095488ba243aa0c0f943b6d4"
+    },
+    {
+      "censored_rows": 18,
+      "log_path": "logs/dev-stable-seed7202.jsonl",
+      "log_sha256": "e31b6b9b9d89f1aa814433fd6a08623ca502759f275295e3be8219f381d5102e",
+      "rows": 700,
+      "rows_path": "rows/dev-stable-seed7202.jsonl",
+      "rows_sha256": "439b8d8c1eed17a03fb4a4f94a9cc5ef6ba1ee47a4514a7b93f9ef5ad7cb5d14",
+      "split": "dev",
+      "training_eligible_rows": 506,
+      "workload_sha256": "ecc1c85f88d95ed55a4bd5e26d448edb1f9aff5e545cfc25b28a4bcff7fff37d"
+    },
+    {
+      "censored_rows": 24,
+      "log_path": "logs/dev-bursty-seed7202.jsonl",
+      "log_sha256": "f35b95d234809f8009d7683d1a07a26ce1b3dc5c57fb5fa37471ca337395cd3d",
+      "rows": 717,
+      "rows_path": "rows/dev-bursty-seed7202.jsonl",
+      "rows_sha256": "3d3628d5dff6015a10e5c55bb2841e624f34b3300434406e5c8d7a794882a8a7",
+      "split": "dev",
+      "training_eligible_rows": 396,
+      "workload_sha256": "8b9169b9363efc35134d5495b66cb78959ad3e3caf0e406ad512490f52b97bce"
+    }
+  ],
+  "feature_names": [
+    "total_accesses",
+    "decayed_accesses",
+    "access_rate_per_second",
+    "recency_seconds",
+    "accesses_since_change",
+    "changes_seen",
+    "seconds_since_change",
+    "change_type_correction",
+    "change_type_update",
+    "change_type_retraction",
+    "change_type_temporary_exception",
+    "change_type_expiry",
+    "fact_count",
+    "parent_count",
+    "child_count",
+    "summary_chars",
+    "verify_cost",
+    "repair_cost",
+    "budget_enabled",
+    "budget_remaining",
+    "budget_capacity",
+    "budget_window_seconds"
+  ],
+  "feature_schema": "p3-features-v1",
+  "label_definition": "Additional successful retrieved-summary accesses strictly after the current event, before the forecast horizon or next relevant source change (including effective expiry), whichever comes first. Exclude right-censored rows."
+}

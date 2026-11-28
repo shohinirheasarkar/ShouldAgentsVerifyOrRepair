@@ -1,0 +1,10 @@
+# Complete runtime/test dependency pins for CPython 3.11, Linux/macOS.
+# Optional model libraries are deliberately absent. See README.md here.
+PyYAML==6.0.3
+numpy==2.4.6
+scipy==1.17.1
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0

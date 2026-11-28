@@ -1,0 +1,5 @@
+# Python 3.11 build tools, pinned for --no-build-isolation installs.
+pip==26.3
+setuptools==84.2.1
+wheel==0.46.3
+packaging==26.3

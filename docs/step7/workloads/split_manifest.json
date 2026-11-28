@@ -1,0 +1,151 @@
+{
+  "format": "p3-splits-v1",
+  "preprocessing": "fixed numeric schema; no fitted scaler or encoder",
+  "purpose": "Step 7 development; test and unseen-shift saved, not evaluated",
+  "reserved_development_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "splits": {
+    "dev": [
+      {
+        "dataset_id": "synthetic-v2-cecf8a8facb6586b",
+        "demand_mode": "stable",
+        "path": "dev-stable-seed7201.json",
+        "seed": 7201,
+        "sha256": "45ea16758c4fabdd42f51935842e4751e52758f5c4bb707fa05716f13da890e6",
+        "trace_sha256": "25466a8a556bd2d4057efd59a39b5c347c0a58d947b2e8699a90653c5395c864"
+      },
+      {
+        "dataset_id": "synthetic-v2-9d51fb4e4acef27b",
+        "demand_mode": "bursty",
+        "path": "dev-bursty-seed7201.json",
+        "seed": 7201,
+        "sha256": "619bc785c43401aae2836a135786dd28f96e1cd0095488ba243aa0c0f943b6d4",
+        "trace_sha256": "dd1ea0b68d42bc4e3434d05036f7125ed43338a43cf237692f0c93ef07cfdf34"
+      },
+      {
+        "dataset_id": "synthetic-v2-6e7833b9efaebbd2",
+        "demand_mode": "stable",
+        "path": "dev-stable-seed7202.json",
+        "seed": 7202,
+        "sha256": "ecc1c85f88d95ed55a4bd5e26d448edb1f9aff5e545cfc25b28a4bcff7fff37d",
+        "trace_sha256": "62035f2c2dcdb6acdd765814b32afd2303f29d6729ff92dca6892e08cc11300e"
+      },
+      {
+        "dataset_id": "synthetic-v2-289d0f021dbc71ea",
+        "demand_mode": "bursty",
+        "path": "dev-bursty-seed7202.json",
+        "seed": 7202,
+        "sha256": "8b9169b9363efc35134d5495b66cb78959ad3e3caf0e406ad512490f52b97bce",
+        "trace_sha256": "e25ac560767fbd42a3260899cec90b305cdbdf80ae17699101dbbe8e23f84ec4"
+      }
+    ],
+    "test": [
+      {
+        "dataset_id": "synthetic-v2-e40c1845215d9a9e",
+        "demand_mode": "stable",
+        "path": "test-stable-seed7301.json",
+        "seed": 7301,
+        "sha256": "d2bea14a9e515a4950508511d2b565f3a52b03fd748e899608db82d3b1dbc574",
+        "trace_sha256": "2e443e3479e8cad1603f3a6873da1ce16522115de43cbb3243d842727132093e"
+      },
+      {
+        "dataset_id": "synthetic-v2-ee8b22e8ecd03c32",
+        "demand_mode": "bursty",
+        "path": "test-bursty-seed7301.json",
+        "seed": 7301,
+        "sha256": "4a1c7f241090d592d8214f85eae7a92b8b9e1091d513465aaa50779008e3c904",
+        "trace_sha256": "cbfe11982c18f6a8cf4d66ba645187d0fa76e58af95859c62fcec03bc5a09831"
+      },
+      {
+        "dataset_id": "synthetic-v2-5db9d9b91da1f590",
+        "demand_mode": "stable",
+        "path": "test-stable-seed7302.json",
+        "seed": 7302,
+        "sha256": "8c7f7830dbcfe72fe833b7917801b7ad1e2d80fab2595d35d9042ab111433a5a",
+        "trace_sha256": "2474335e19be7187b36c810b88b533963041b04950223e9de543301a25cb4afd"
+      },
+      {
+        "dataset_id": "synthetic-v2-db9c5c6c40467894",
+        "demand_mode": "bursty",
+        "path": "test-bursty-seed7302.json",
+        "seed": 7302,
+        "sha256": "810f5baf133e1963d75387646bc4fbee9edbb1d475cf98d272de4c113fefe482",
+        "trace_sha256": "c7e59a2e1eec82f3a5537333d3bd7ffb7a612e717499c24f5877500db9843220"
+      }
+    ],
+    "train": [
+      {
+        "dataset_id": "synthetic-v2-6340b96890088207",
+        "demand_mode": "stable",
+        "path": "train-stable-seed7101.json",
+        "seed": 7101,
+        "sha256": "cd6c835913ba5f19066cb3a98282c9761277e7cda0c70f1ff92fce84e61dfef9",
+        "trace_sha256": "ed170200c179f82ecc0584bb81c4f4a61aa762fff3408a1ad6b89650d01506fc"
+      },
+      {
+        "dataset_id": "synthetic-v2-884cd57f6bda8a89",
+        "demand_mode": "bursty",
+        "path": "train-bursty-seed7101.json",
+        "seed": 7101,
+        "sha256": "aebc02eaafbac0fe99f008d9311677af9a1f64b36d3e90c65dd527d565057c83",
+        "trace_sha256": "e5c53b30a337ace5598c7c54256ecd5df5558c40ad579c49d7ca2ffc75d65ec1"
+      },
+      {
+        "dataset_id": "synthetic-v2-23976f5b4fa11890",
+        "demand_mode": "stable",
+        "path": "train-stable-seed7102.json",
+        "seed": 7102,
+        "sha256": "ad98037ae13ffaa44fad137bc408a80eee5443e11af78381c686140da4d04d73",
+        "trace_sha256": "13598bb784c11dbe83ee1da651391560ce3c141db1e46849928f45ef82155c5a"
+      },
+      {
+        "dataset_id": "synthetic-v2-b6c8b38a55f22923",
+        "demand_mode": "bursty",
+        "path": "train-bursty-seed7102.json",
+        "seed": 7102,
+        "sha256": "a54b36db4311aa19dff3c27c727d9ea49e0d26f95d3d6c35c1c18bfef6d620e6",
+        "trace_sha256": "6ea931d951a9d942261f2339e0b67541bbe3903fd9b5a73f056bfff02a6cec58"
+      },
+      {
+        "dataset_id": "synthetic-v2-9019385272b0d37b",
+        "demand_mode": "stable",
+        "path": "train-stable-seed7103.json",
+        "seed": 7103,
+        "sha256": "358f6fbc6daa45784f331d8182a3e567aa71be55be82d78a50e55026bdbc98ad",
+        "trace_sha256": "b2ae436c3af8047bde5c145287faea5879a2114eb05fc068c7ac50e59e76a49e"
+      },
+      {
+        "dataset_id": "synthetic-v2-36899bfb8f3178d1",
+        "demand_mode": "bursty",
+        "path": "train-bursty-seed7103.json",
+        "seed": 7103,
+        "sha256": "eab9b681feb900d8f3b57ca85baa549e1926baa356ca67fd389fa3db6148478c",
+        "trace_sha256": "0399e41c3c68fbc88b46dedb96f67b0b541f7bb6be35927052cb4ce2cb839052"
+      }
+    ],
+    "unseen-shift": [
+      {
+        "dataset_id": "synthetic-v2-224937b5d96104cb",
+        "demand_mode": "shifting",
+        "path": "unseen-shift-shifting-seed7401.json",
+        "seed": 7401,
+        "sha256": "cfa4d1ae6af7230466eb99fc47246182fe0d769cd52947cab0709f773abc8f92",
+        "trace_sha256": "80b929f80bf99d82f13a770fa9cd0595af1548632e9627c16569a5d1be715a27"
+      },
+      {
+        "dataset_id": "synthetic-v2-b159c354c284cc6e",
+        "demand_mode": "shifting",
+        "path": "unseen-shift-shifting-seed7402.json",
+        "seed": 7402,
+        "sha256": "045317278262506d393b33d12512761fbec6a5ee9c9da75278fab8f8545697a6",
+        "trace_sha256": "e3d9e421af40457d39a97f98b22d2fc6d24ecdcc03e37e3b5ca60a0fc23e293d"
+      }
+    ]
+  },
+  "unseen_shift": "three demand phases; no shifting traces in train/dev/test"
+}

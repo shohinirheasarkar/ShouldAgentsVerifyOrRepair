@@ -1,0 +1,68 @@
+{
+  "base_commit": "1a053033b6098d0899ad956b7b695e4593099cf1",
+  "environment_excluded": true,
+  "focused_tests": {
+    "command": "MPLCONFIGDIR=/private/tmp/step8-mpl-cache /private/tmp/step8-clean-py311/bin/python -m pytest -q tests/test_artifact_smoke.py tests/test_artifact_security.py",
+    "passed": 24
+  },
+  "held_out_traces_scored": false,
+  "pairs": [
+    {
+      "byte_identical": {
+        "costs.png": true,
+        "manifest.json": true,
+        "results.csv": true,
+        "settings.json": true,
+        "source_identity.json": true,
+        "summary.csv": true,
+        "workload.json": true
+      },
+      "isolated_clone": "/private/tmp/step8-independent-eight-20261128",
+      "original": "/private/tmp/step8-independent-root-eight-20261128",
+      "policies": "eight",
+      "root_final_byte_identical": {
+        "costs.png": true,
+        "manifest.json": true,
+        "results.csv": true,
+        "settings.json": true,
+        "source_identity.json": true,
+        "summary.csv": true,
+        "workload.json": true
+      },
+      "root_final_original": "/private/tmp/step8-root-baseline-final-20261128",
+      "source_sha256": "a781a236c8abe91f7b79927d1cf91bae65e7339a186260eb195c5170f974e391"
+    },
+    {
+      "byte_identical": {
+        "costs.png": true,
+        "manifest.json": true,
+        "results.csv": true,
+        "settings.json": true,
+        "source_identity.json": true,
+        "summary.csv": true,
+        "workload.json": true
+      },
+      "isolated_clone": "/private/tmp/step8-independent-ten-20261128",
+      "original": "/private/tmp/step8-independent-root-ten-20261128",
+      "policies": "ten",
+      "root_final_byte_identical": {
+        "costs.png": true,
+        "manifest.json": true,
+        "results.csv": true,
+        "settings.json": true,
+        "source_identity.json": true,
+        "summary.csv": true,
+        "workload.json": true
+      },
+      "root_final_original": "/private/tmp/step8-root-learned-final-20261128",
+      "source_sha256": "a781a236c8abe91f7b79927d1cf91bae65e7339a186260eb195c5170f974e391"
+    }
+  ],
+  "python": "/private/tmp/step8-clean-py311/bin/python",
+  "source_snapshot_content_sha256": "80ec7ea8c64369739d26ff7790bb7ddaf4a719b225fa4bd2d4a402e4e9c01cf7",
+  "source_snapshot_inventory": "/private/tmp/step8-source-snapshot-20261128.json",
+  "source_snapshot_inventory_files_verified": 246,
+  "source_snapshot_inventory_sha256": "29dcfeac646fbef20ac769f31d5df95f60b9ee09005440bb498ff22e2e861257",
+  "training_performed": false,
+  "type": "independent-agent-reproduction"
+}

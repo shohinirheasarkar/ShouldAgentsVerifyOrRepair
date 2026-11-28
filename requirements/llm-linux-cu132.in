@@ -1,0 +1,8 @@
+# Reference: Step 6 v6 H100 pilot runtime; resolve for Linux x86_64/Python 3.11.
+# This input is compiled to llm-linux-cu132.txt; it does not contain weights.
+-r core.txt
+-r build.txt
+torch==2.15.0+cu132
+transformers==5.24.0
+accelerate==1.16.0
+bitsandbytes==0.50.2

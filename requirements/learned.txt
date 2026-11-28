@@ -1,0 +1,5 @@
+# CPython 3.11, macOS arm64 or Linux x86_64; inference is CPU-only.
+-r analysis.txt
+xgboost==3.2.0
+# The standard Linux XGBoost wheel declares NCCL even for CPU inference.
+nvidia-nccl-cu12==2.27.7; platform_system == "Linux" and platform_machine == "x86_64"

@@ -1,0 +1,70 @@
+name: Opt-in cached model integrations
+
+# Never runs on pull_request or push. Repository maintainers must dispatch a
+# reviewed revision and provision the named self-hosted runners and caches.
+on:
+  workflow_dispatch:
+    inputs:
+      semantic:
+        description: Run cached BGE-M3/FAISS on the trusted semantic runner
+        type: boolean
+        default: false
+      llm:
+        description: Run cached Qwen NF4 on the trusted CUDA runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_DATASETS_OFFLINE: "1"
+  PYTHONHASHSEED: "0"
+
+jobs:
+  semantic:
+    if: ${{ inputs.semantic }}
+    runs-on: [self-hosted, verify-repair-semantic]
+    timeout-minutes: 30
+    env:
+      MODEL_PYTHON: ${{ vars.STEP8_SEMANTIC_PYTHON }}
+      RUN_SEMANTIC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check preprovisioned environment and run cached integration
+        run: |
+          test -n "$MODEL_PYTHON"
+          "$MODEL_PYTHON" -m pip check
+          PYTHONPATH=src "$MODEL_PYTHON" -m pytest -o addopts='' -m semantic -v
+          PYTHONPATH=src "$MODEL_PYTHON" -m verify_repair.cli run-toy --policy eager-refresh --retrieval hybrid
+  llm:
+    if: ${{ inputs.llm }}
+    runs-on: [self-hosted, verify-repair-llm]
+    timeout-minutes: 45
+    env:
+      MODEL_PYTHON: ${{ vars.STEP8_LLM_PYTHON }}
+      RUN_LLM: "1"
+      LLM_MODEL: Qwen/Qwen2.5-7B-Instruct
+      LLM_REVISION: a09a35458c702b33eeacc393d103063234e8bc28
+      LLM_QUANTIZATION: nf4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check preprovisioned CUDA environment and run cached integration
+        run: |
+          test -n "$MODEL_PYTHON"
+          export LLM_TEST_OUTPUT_DIR="$RUNNER_TEMP/llm-integration"
+          "$MODEL_PYTHON" -m pip check
+          "$MODEL_PYTHON" -c 'import torch; assert torch.cuda.is_available(), "CUDA GPU required"'
+          PYTHONPATH=src "$MODEL_PYTHON" -m pytest -o addopts='' -m llm -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cached-llm-integration
+          path: ${{ runner.temp }}/llm-integration
+          if-no-files-found: warn

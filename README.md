@@ -3,7 +3,7 @@
 CMSC 848N · Fall 2026 · [GitHub repository](https://github.com/shohinirheasarkar/ShouldAgentsVerifyOrRepair)
 
 ## Project intro
-Long-running agents may retain summaries built from facts that later change. When a query touches a summary flagged as stale, the agent can **verify** the current source for this answer or **repair** the stored summary for later use. We aim to compare decision policies under limited cost and uncertain future reuse. The proposal suggests a controlled event stream, simple fixed memory components, and comparisons to verify-only, eager repair, first-access repair, a threshold policy, and a hindsight oracle. **Access uncertainty** means uncertainty about how frequently future queries will access a specific fact or memory component. A shared budget still needs a precise definition. The synthetic generator controls future question counts; P2 now estimates future reuse with a simple moving average of past accesses.
+Long-running agents may retain summaries built from facts that later change. When a query touches a summary flagged as stale, the agent can **verify** the current source for this answer or **repair** the stored summary for later use. We aim to compare decision policies under limited cost and uncertain future reuse. The proposal suggests a controlled event stream, simple fixed memory components, and comparisons to verify-only, eager repair, first-access repair, a threshold policy, and a hindsight oracle. **Access uncertainty** means uncertainty about how frequently future queries will access a specific fact or memory component. The [shared repair budget](docs/step3/README.md) resets each window without carry-over. The synthetic generator controls future question counts; P2 estimates future reuse from exponentially decayed past accesses.
 
 ## How to navigate this repo
 
@@ -14,7 +14,7 @@ Long-running agents may retain summaries built from facts that later change. Whe
 | [docs/timeline.md](docs/timeline.md) | Progress against the proposal timeline and next steps | Current |
 | [docs/final-plan/README.md](docs/final-plan/README.md) | Step-by-step handoff plan from the midterm to final submission | Active |
 | [docs/midterm.md](docs/midterm.md) | Midterm requirements| Pending |
-| [docs/artifact-audit.md](docs/artifact-audit.md) | Audit rubric and reproducibility evidence | Pending |
+| [docs/artifact-audit.md](docs/artifact-audit.md) | Audit and reproducibility evidence | Package prepared; teammate reproduction required |
 | [docs/final-presentation.md](docs/final-presentation.md) | Presentation rubric and slides | Pending |
 | [docs/final-report.md](docs/final-report.md) | Final paper checklist | Pending |
 | [docs/related-works.md](docs/related-works.md) | Papers to verify and annotated notes | In progress |
@@ -34,6 +34,13 @@ immutable tombstones. A bounded exception overrides the latest applicable
 permanent fact while active; a later permanent event takes precedence, and
 expiry exposes the underlying permanent value again. Expiry is a simulator
 transition that can mark summaries stale and trigger policy maintenance.
+
+For pinned Python 3.11 environments, CI, and a complete small workload →
+replay → CSV → plot command, see [docs/step8/](docs/step8/README.md). The
+[environment profiles](requirements/README.md) separate core, analysis,
+learned CPU inference, and optional model runtimes. Live model tests require
+explicit opt-in and cached weights. The smoke uses development seed 8801
+and nominal costs; it does not evaluate the reserved Step 7 test splits.
 
 From the repository root, use Python 3.11 or newer in a virtual environment.
 Install and run the CLI with that same interpreter:
@@ -280,6 +287,43 @@ The fallback caps delay, but an incorrect high estimate can still cause an
 unnecessary early repair. The defaults and controlled hot/cold tests are development choices, not held-out
 accuracy, calibrated uncertainty, measured costs, or research conclusions.
 
+## Learned P3 and hedged P3 (post-midterm Step 7)
+
+The optional CPU XGBoost predictor uses completed access frequency/recency,
+correction history, summary/dependency complexity, and available cost/budget
+estimates. The current access is excluded from its history. Its target is
+additional accesses during a fixed one-hour horizon, stopping at the next
+relevant source change. Future accesses are attached as labels only after
+replay, outside the engine and policies.
+
+`p3` trusts the forecast's VERIFY-versus-REPAIR cost comparison, so an
+incorrect low forecast can delay repair past P1. `p3-hedged` requires recent
+lifetime and post-change observations before an early predicted repair and
+retains P1's exact switching deadline. Both use the existing budget and queue.
+The hedge is a heuristic; it does not establish a competitive bound under
+shared budgets, repeated changes, or measured-cost replay.
+
+```bash
+python -m pip install '.[dev,learned]'
+PYTHONPATH=src python -m verify_repair.cli run-toy --policy p3-hedged \
+  --p3-model docs/step7/frozen/manifest.json
+PYTHONPATH=src python scripts/run_p3_study.py \
+  --output-dir /tmp/p3-development-study --memories 60 --measure-inference
+```
+
+The study saves disjoint train/dev/test/unseen-shift traces before fitting,
+tunes on development data, runs feature/no-prediction/no-hedge/trust ablations,
+and freezes a hash-verified model and policy settings. Midterm seeds 1–5
+remain development-only. Held-out and unseen-shift traces are reserved for
+the final evaluation and are not scored during the development study.
+Large traces and logs stay outside Git. See [docs/step7/](docs/step7/README.md)
+for the frozen predictor, results, exact commands, labeling/censoring rules,
+OpenMP setup on macOS, and validation. These are development cost-replay
+checks, not held-out research findings. Existing experiment defaults retain
+the original eight policies; add `--policies p1 p2 p3 p3-hedged` and
+`--p3-model` to opt into a learned comparison. CSVs include predictor identity
+and hedge trust margin so incompatible settings are not pooled.
+
 ## Oracle, regret, and experiments
 
 `run-experiment` replays saved synthetic workloads under every selected
@@ -316,8 +360,10 @@ Scheduled policies use `--refresh-interval-events` (default 100) and
 `--repair-slots-per-tick` (default 1). A 10,000-memory replay takes roughly
 45 seconds on one laptop core; separate seeds can run as parallel processes
 and be summarized together. The oracle formula assumes the synthetic-v1
-contract (one correction per memory before its queries); repeated corrections
-and a budget-aware oracle are future work.
+contract (one correction per memory before its queries). For repeated
+source-change episodes and the implemented budget-aware reference, use
+`synthetic-v2`; see [Step 2](docs/step2/README.md) and
+[Step 4](docs/step4/README.md).
 
 ## Local LLM mode (Step 5)
 

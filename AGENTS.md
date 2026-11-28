@@ -61,8 +61,11 @@ file these were "Step 3", "Step 4", and "Step 5".
 | 4 | Budget-aware hindsight oracle (exact integer program; greedy heuristic option) |
 | 5 | Opt-in local LLM VERIFY, REPAIR, and fixed answer reader (`--mode llm`), with answer scoring and a live Zaratan H100 run |
 | 6 | Component timing, measured cost profiles from GPU pilots, measured-cost replay (`--cost-profile`), semantic-index profiling, dirty-bit check |
+| 7 | Causal feature export, disjoint saved splits, optional CPU XGBoost demand model, P3 and hedged P3, development ablations and frozen settings (`docs/step7/`) |
+| 8 | Integrated artifact audit: Python 3.11 CI, pinned environments, development replay/plot smoke, security/license checks, and validation evidence (`docs/step8/`); teammate reproduction remains a handoff gate |
 
-The current checkout implements eight policies. Deterministic workloads have
+The current checkout implements ten policies; experiment defaults retain the
+original eight and require explicit model selection for P3. Deterministic workloads have
 been run up to 10,000 memories. Inspect `git status` before editing: work may
 be uncommitted. Implementation and passing tests do not themselves imply owner
 acceptance, a commit, or a push.
@@ -70,14 +73,16 @@ acceptance, a commit, or a push.
 The project owners define **access uncertainty** as uncertainty about how
 frequently future queries access a specific fact or memory component. The
 generators control those future counts; P2 estimates future reuse from past
-accesses with a decayed moving average. Learned prediction (P3) remains future
-work. The shared repair budget is defined in `docs/step3/README.md`: units of
+accesses with a decayed moving average. P3 adds a separately trained causal
+predictor; held-out evaluation remains future work. The shared repair budget
+is defined in `docs/step3/README.md`: units of
 `c_r`, a reset window (default one hour), no carry-over.
 
 Work beyond the implemented extensions needs a separately scoped request and
 plan. In particular, do not start these merely because the roadmap lists them:
 
-- P3 or trained demand predictors (planned as Step 7);
+- additional learned predictors or changes to frozen Step 7 settings without
+  a separately scoped experiment;
 - hosted APIs or hosted-LLM synthetic text generation; LLM calls outside the
   opt-in `--mode llm` path;
 - semantic dirty-bit LLM evaluation or external benchmark integration;
@@ -121,6 +126,8 @@ the run. Saved workload JSON is input data, not a persisted simulator database.
 | `oldest-first` | VERIFY until repaired | Repair up to the slot limit, ordered by `(stale_since, summary_id)` ascending |
 | `p1` | REPAIR when the next VERIFY would meet/exceed one repair's cost; otherwise VERIFY | No background repair; reset count on relevant changes or repair |
 | `p2` | REPAIR early for a confident high forecast; otherwise follow P1 exactly | No background repair; preserve popularity history across correction/repair |
+| `p3` | REPAIR when the learned forecast's current-plus-additional VERIFY cost reaches repair cost; otherwise VERIFY | No background repair; low forecasts can delay past P1 |
+| `p3-hedged` | Follow P1 at its switching deadline; allow earlier repair only with recent lifetime/post-change history and the frozen trust margin | No background repair; source changes reset post-change observations, repair preserves history |
 | `periodic-refresh-stale` | NO_OP: answer from the stored summary, charged λ per stale use | Repair all stale summaries at each tick, ordered by summary ID |
 
 Scheduled policies default to one tick per **100 processed events**;
@@ -140,7 +147,7 @@ with positive repair cost never switches. Both replay commands support
 an episode remain outside scope.
 
 P2 stores per-summary access history separately from episode state in
-`summary_access_history`. Only P2 enables tracking; count every successful
+`summary_access_history`. P2 and opt-in P3/feature export enable tracking; count every successful
 retrieved-summary access, including fresh ones, exactly once. Predict from
 completed accesses before the current query using event time and exponential
 decay. Defaults are half-life 3,600 seconds, rolling horizon 86,400 seconds, and
@@ -153,6 +160,17 @@ observation, including recovery of semantic indexes after outer rollback. Log
 all P2 settings in the config snapshot/hash; reject a different half-life when
 reusing persisted history. See the P2 section of `README.md` and
 `tests/test_prediction.py` for predictor details and regression coverage.
+
+P3 also tracks completed accesses in `summary_access_history`, with transactional
+change history in `summary_learned_history`. Its features precede the current
+observation and never include future events, trace length, group labels, or
+future cost draws. Labels are evaluator-only, exclude the current access,
+stop at the next relevant change or fixed horizon, and exclude right-censored
+rows. Use the hash-verified frozen model and disjoint splits in `docs/step7/`;
+midterm seeds 1–5 remain development-only. Test/unseen-shift evaluation remains
+final-plan Step 9. XGBoost is an optional `learned` extra, independent of the
+opt-in local LLM path. Neither policy owns storage or budget execution. The
+hedge is heuristic and carries no general competitive-bound claim.
 
 ## Non-negotiable domain invariants
 
@@ -295,6 +313,7 @@ changes do not need new tests that merely mirror the documentation.
 | `test_oldest_first.py` | Stale-period age, ranking/ties, repair limits, scheduled action validation |
 | `test_threshold.py` | P1 exact switching, cost boundaries, episode resets, expiry, independent counts, rollback |
 | `test_prediction.py` | P2 decay/recency, hot/cold behavior, P1 fallback, causal history, persistence, resets, rollback |
+| `test_learned_demand.py`, `test_learned_policy.py`, `test_p3_integration.py`, `test_p3_training.py` | P3 schema/model validation, causal features, suffix independence, exact decisions, history/semantic rollback, budget queueing, disjoint splits, censoring, dev-only fitting/freezing |
 | `test_hybrid.py` | Exact RRF arithmetic and hybrid ranking with fake semantic retrieval |
 | `test_synthetic.py`, `test_cli.py` | Seed isolation, artifact validation/round trips, demand isolation, retrieval, replay, CLI input preservation |
 | `test_evaluation.py` | Oracle vs exhaustive search, hand-computed regret, tick rows, opt-in latency, experiment CSVs |
@@ -302,6 +321,7 @@ changes do not need new tests that merely mirror the documentation.
 | `test_budget.py`, `test_budget_oracle.py` | Budget windows, deferral, queue order, never overspending; budget oracle vs brute force |
 | `test_llm_validation.py`, `test_llm_operations.py`, `test_answer_reader_and_scoring.py` | Offline (fake-client) LLM validators, prompt-injection guards, VERIFY/REPAIR rollback, reader and answer scoring |
 | `test_costs.py`, `test_dirty_bit.py` | Keyed draws shared across policies, estimate-only policies, measured oracles vs exhaustive search; dirty-bit structural/semantic precision |
+| `test_artifact_smoke.py`, `test_artifact_security.py` | Reproducible audit replay, runtime source identity, output/input preservation, malicious retrieved evidence, citation/rollback boundaries, redacted source scans |
 | `test_llm_optional.py` | Opt-in live 4-bit LLM integration (`RUN_LLM=1`, cached weights, GPU) |
 | `test_bootstrap.py` | SQLite foreign keys/schema |
 | `test_semantic_optional.py` | Opt-in live BGE-M3/FAISS integration |
@@ -386,5 +406,5 @@ Expected:
 
 The accepted original milestone plan remains complete. Maintain the implemented
 baselines and both rounds of scoped steps within the requested task; start
-subsequent research work (post-midterm Step 7 onward) only under its own scope.
+subsequent research work (final-plan Step 9 onward) only under its own scope.
 Updating this file does not authorize the next phase.

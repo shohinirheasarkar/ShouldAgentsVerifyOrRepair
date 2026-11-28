@@ -1,0 +1,18 @@
+{
+  "byte_identical_files": 56,
+  "compared_files": 57,
+  "date": "2026-11-28",
+  "development_rows_identical_excluding_wall_time": 320,
+  "excluded_wall_time_columns": [
+    "feature_mean_ms",
+    "feature_p95_ms",
+    "inference_mean_ms",
+    "inference_p50_ms",
+    "inference_p95_ms"
+  ],
+  "frozen_cli_replays_byte_identical": true,
+  "frozen_manifest_sha256": "54a22cf35522726f8add2e1d83646cebc5c52523a3aaa847675359128f9ca1c9",
+  "frozen_model_sha256": "8fce1f71e4dfd88006c47f88ae7e71b1be2e9f6abe9c3b2dfae1a20b0fc30e24",
+  "native_adapter_predictions_equal": 100,
+  "split_manifest_sha256": "f185703ebe55c91af403e767b27403c1b75e5faa5d5bb27096448e495c683f3c"
+}
