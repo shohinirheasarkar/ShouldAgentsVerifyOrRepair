@@ -2,8 +2,8 @@
 
 Prepared November 28, 2026 for final-plan Step 8. The implementation and
 validation evidence are in [docs/step8/](step8/README.md). At the owner's
-request, this repository package is the audit delivery location. Human
-teammate reproduction remains required. No commit, push, held-out
+request, this repository package is the audit delivery location. Teammate
+reproduction is recorded in [step8/teammate-reproduction.md](step8/teammate-reproduction.md). No commit, push, held-out
 evaluation, or external course-platform submission is implied.
 
 ## Research question and contribution
@@ -70,10 +70,10 @@ Measured-cost replay is distinct from an LLM-in-the-loop experiment.
 
 ## Remaining human handoff
 
-- [ ] Teammate records name, date, clean committed revision, environment,
-  exact commands, output hashes, and any differences after following the
-  reproduction instructions. Agent review and snapshot reproduction are
-  documented separately.
+- [x] Teammate reproduction (November 29, 2026): Amelia reproduced both
+  smoke studies from a clean clone of `main` at `ada8af0` on a separate Mac;
+  998 tests passed and every deterministic artifact matched byte for byte.
+  Record: [step8/teammate-reproduction.md](step8/teammate-reproduction.md).
 - [ ] Owners select a repository license and resolve any release conditions
   documented in the license review.
 - [ ] Record the final integrated commit after owner review. The current base

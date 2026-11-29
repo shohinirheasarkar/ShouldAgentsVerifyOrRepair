@@ -73,5 +73,5 @@ An independent agent reproduction is distinct from the plan's human
 teammate reproduction. A successful local run does not establish that a
 GitHub-hosted workflow ran, that a revision was committed, or that the audit
 was submitted to an external course platform. The owner selected repository
-delivery, so the audit entry point and evidence are stored here. Teammate
-reproduction remains required.
+delivery, so the audit entry point and evidence are stored here. The teammate
+reproduction is recorded in [teammate-reproduction.md](teammate-reproduction.md).

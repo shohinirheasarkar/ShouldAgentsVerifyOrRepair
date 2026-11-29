@@ -211,7 +211,7 @@ Make the implementation testable and reproducible before running the final exper
 - [x] **8.2** Create reproducible core/analysis/model environments and document commands, model/prompt revisions, seeds, hardware, and artifact locations. Include a small complete replay from workload generation through a result plot.
 - [x] **8.3** Run pip-audit, secrets/log checks, license review, and prompt-injection tests using malicious retrieved evidence. Record fixes and remaining findings.
 - [x] **8.4** Run the full core suite, available optional integrations, and diff checks; obtain independent review of major changes and resolve required findings.
-- [ ] **8.5** Have a teammate reproduce the smoke study from a clean checkout. Submit the artifact audit with code revision, reproduction steps, tables/figures, review evidence, and submission link.
+- [x] **8.5** Have a teammate reproduce the smoke study from a clean checkout. Submit the artifact audit with code revision, reproduction steps, tables/figures, review evidence, and submission link.
 
 **Handoff:** A reviewed, reproducible integrated revision and the submitted audit package. Step 9 runs the primary held-out study on this implementation.
 
@@ -229,8 +229,11 @@ and newly resolved model profiles were not live-tested. Pip-audit reports,
 source/log scan, license inventory, malicious-evidence regressions, and
 review fixes are retained. The eight- and frozen ten-policy smoke runs
 reproduced from an isolated clone with every deterministic artifact matching.
-This is agent reproduction; **8.5 remains open until a human teammate
-reproduces from a clean committed checkout**. Repository licensing remains
+**8.5 (November 29, 2026):** Amelia reproduced the eight- and ten-policy
+smoke studies from a clean clone of `main` at `ada8af0` (macOS 15.7, M2,
+Python 3.11.18): 998 passed, and every deterministic artifact matched the
+committed outputs byte for byte ([record](../step8/teammate-reproduction.md)).
+The audit is delivered at `docs/artifact-audit.md` in the repository. Repository licensing remains
 an owner decision. No held-out data were scored or Step 7 settings changed.
 See [validation](../step8/validation.md) and [security findings](../step8/security.md).
 

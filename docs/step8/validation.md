@@ -131,6 +131,8 @@ A teammate must reproduce from a clean committed checkout using
 environment profile, commands, the workload/result hashes above, plot review,
 and differences. The owner chose repository delivery at
 [`docs/artifact-audit.md`](../artifact-audit.md); that package is stored here.
-Teammate reproduction and an owner decision on repository licensing remain
-open. No test/unseen-shift trace was scored, no predictor was fitted, and
+Teammate reproduction is complete: see
+[teammate-reproduction.md](teammate-reproduction.md) (November 29, 2026,
+clean clone at `ada8af0`, all deterministic artifacts byte-identical). An
+owner decision on repository licensing remains open. No test/unseen-shift trace was scored, no predictor was fitted, and
 Step 9 was not started.

@@ -62,7 +62,7 @@ file these were "Step 3", "Step 4", and "Step 5".
 | 5 | Opt-in local LLM VERIFY, REPAIR, and fixed answer reader (`--mode llm`), with answer scoring and a live Zaratan H100 run |
 | 6 | Component timing, measured cost profiles from GPU pilots, measured-cost replay (`--cost-profile`), semantic-index profiling, dirty-bit check |
 | 7 | Causal feature export, disjoint saved splits, optional CPU XGBoost demand model, P3 and hedged P3, development ablations and frozen settings (`docs/step7/`) |
-| 8 | Integrated artifact audit: Python 3.11 CI, pinned environments, development replay/plot smoke, security/license checks, and validation evidence (`docs/step8/`); teammate reproduction remains a handoff gate |
+| 8 | Integrated artifact audit: Python 3.11 CI, pinned environments, development replay/plot smoke, security/license checks, and validation evidence (`docs/step8/`); teammate reproduction recorded November 29, 2026 (`docs/step8/teammate-reproduction.md`) |
 
 The current checkout implements ten policies; experiment defaults retain the
 original eight and require explicit model selection for P3. Deterministic workloads have

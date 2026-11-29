@@ -2,7 +2,7 @@
 
 Progress against Table I (Project Timeline and Deliverables) of the
 [research proposal](../CMSC848N_Research_Proposal%20(1).pdf) and the updated
-schedule in the midterm report (Table 2), as of **November 28, 2026**
+schedule in the midterm report (Table 2), as of **November 29, 2026**
 (Week 13). The final paper and presentation are due in Week 15
 (about December 7–11).
 
@@ -21,7 +21,7 @@ Status key: **Done** · **Partial** · **Not started**
 | 8–9 | 10K generator, P1, P2, oracle and regret, midterm report | Done |
 | 10 | Repair budget, budget-aware oracle, evolving workloads, stale-use Periodic Refresh | Done (post-midterm Steps 1–4) |
 | 11 | LLM VERIFY/REPAIR, measured costs, cost replay, semantic dirty-bit check | Done with v6 pilot (job 24312071); independent teammate review signed by Arik |
-| 12 | P3 on held-out and shifted traces; artifact audit | Partial: P3 development complete; audit tooling/evidence prepared; held-out evaluation and teammate reproduction remain |
+| 12 | P3 on held-out and shifted traces; artifact audit | Partial: P3 development (Step 7) and artifact audit (Step 8) complete; held-out P3 evaluation is Step 9 |
 | 13–14 | LongMemEval subset, 100K cost replay, multi-seed evaluation, paper draft | Not started |
 | 15 | Final paper and presentation | Not started |
 
@@ -137,17 +137,23 @@ savings lowers cost by up to 21%.
       P2's lower costs are retained. Test/unseen-shift traces remain unscored
       for final-plan Step 9; no carry-over fix or held-out win is established.
 - [x] Semantic dirty-bit check (flag precision) at toy/1K scale; signed Step 6 v6 review above.
-- [ ] LongMemEval knowledge-update subset (answer quality), if time allows.
-- [ ] **Step 8 artifact audit:** CI, pinned environments, replay/plot smoke,
+- [x] **Step 8 artifact audit:** CI, pinned environments, replay/plot smoke,
       vulnerability/secret/license checks, and repository audit package are in
-      [docs/step8/](step8/README.md). Teammate reproduction and owner license
-      decision remain; agent reproduction is recorded separately.
-- [ ] Paper draft, extending `docs/midterm/midterm_report.tex`.
+      [docs/step8/](step8/README.md). Teammate reproduction done November 29
+      (Amelia; clean clone at `ada8af0`, all deterministic outputs
+      byte-identical; [record](step8/teammate-reproduction.md)). The owner
+      license decision remains open.
+- [ ] **Step 9: final 10K held-out experiments** (all policies incl. P3,
+      ≥5 held-out seeds, budget sweeps, measured costs, paired 95% CIs).
+- [ ] **Step 10: LongMemEval subset** (answer quality), if time allows.
+- [ ] **Step 11: 100K measured-cost replay** and scaling table.
+- [ ] **Step 12: paper draft** (target December 6), extending `docs/midterm/midterm_report.tex`.
 
 ### Week 15
 
-- [ ] Final paper and presentation slides
-      ([final-report.md](final-report.md), [final-presentation.md](final-presentation.md)).
+- [ ] **Step 13:** final paper and presentation slides, final release
+      package, submissions (target December 11;
+      [final-report.md](final-report.md), [final-presentation.md](final-presentation.md)).
 
 ## Deliverable tiers
 
@@ -161,5 +167,5 @@ savings lowers cost by up to 21%.
 | 2 | P3 with input analysis | Step 7 development handoff done; held-out evaluation remains Step 9 |
 | 2 | Repair-budget experiments; stable vs. shifting workloads at 10K | Partial: 100-memory development results; 10K runs belong to final-plan Step 9 |
 | 2 | LongMemEval and RealTime QA answer quality | Not started (RealTime QA moved to stretch) |
-| 2 | 100K scaling; reproducible repository and final paper | Audit reproducibility package prepared; 100K and final paper remain later steps |
+| 2 | 100K scaling; reproducible repository and final paper | Reproducibility package done and teammate-reproduced (Step 8); 100K (Step 11) and final paper remain |
 | 3 (stretch) | 1M cost-replay, hedged P3 under adversarial shift, public trace release | Not started |
