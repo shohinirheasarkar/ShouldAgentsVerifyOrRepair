@@ -223,3 +223,33 @@ def test_experiment_rows_carry_the_profile_and_are_reproducible():
     assert {row["cost_profile_id"] for row in rows} == {"test-profile"}
     assert {row["verify_cost"] for row in rows} == {p.estimates()[0]}
     assert all(row["regret"] >= -1e-9 for row in rows)
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_gap_tolerant_measured_oracle_is_labeled_feasible_and_within_its_gap(seed):
+    workload = random_trace(seed)
+    p = profile()
+    exact = budget_oracle(workload, 0, 0, 4.0, 3600, cost_profile=p, seed=seed)
+    zero = budget_oracle(workload, 0, 0, 4.0, 3600, cost_profile=p, seed=seed, mip_rel_gap=0.0)
+    assert zero.total_cost == pytest.approx(measured_brute_force(workload, p, seed, 4.0, 3600))
+    loose = budget_oracle(workload, 0, 0, 4.0, 3600, cost_profile=p, seed=seed, mip_rel_gap=0.5)
+    assert exact.method == EXACT
+    if loose.status == "within-gap":  # the solver ran (the budget binds)
+        assert zero.method == "exact-milp-gap0" and loose.method == "exact-milp-gap0.5"
+        assert loose.mip_gap <= 0.5 + 1e-9
+    assert loose.total_cost >= exact.total_cost - 1e-9  # a feasible schedule, never below optimal
+    assert all(spent <= 4.0 + 1e-9 for spent in _window_spend(loose, workload, p, seed).values())
+    with pytest.raises(ValueError):
+        budget_oracle(workload, 0, 0, 4.0, 3600, cost_profile=p, seed=seed, mip_rel_gap=1.0)
+
+
+def _window_spend(oracle, workload, p, seed):
+    from verify_repair.costs import repair_key
+    facts = {spec["summary_id"]: len(spec["slots"]) for spec in workload.summaries}
+    by_id = {e.episode_id: e for e in workload.episodes}
+    spend = {}
+    for episode_id, window in oracle.chosen.items():
+        e = by_id[episode_id]
+        spend[window] = spend.get(window, 0.0) + p.draw("repair", repair_key(e.summary_id, episode_id),
+                                                         seed, facts[e.summary_id])
+    return spend

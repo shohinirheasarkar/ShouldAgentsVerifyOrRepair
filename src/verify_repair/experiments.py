@@ -145,6 +145,7 @@ def run_experiment(
     budget_window_seconds: float = 3600.0,
     queue_order: str = "predicted-savings",
     budget_oracle_method: str = EXACT,
+    budget_oracle_rel_gap: float | None = None,
     cost_profile=None,
     learned_predictor=None,
     p3_trust_margin: float | None = None,
@@ -213,7 +214,8 @@ def run_experiment(
                             oracles[key] = budget_oracle(
                                 workload, verify_cost, repair_cost, budget_units, budget_window_seconds,
                                 stale_penalty=stale_penalty, allow_stale_use=stale_use,
-                                method=budget_oracle_method, cost_profile=cost_profile, seed=config.seed)
+                                method=budget_oracle_method, cost_profile=cost_profile, seed=config.seed,
+                                mip_rel_gap=budget_oracle_rel_gap)
                         oracle = oracles[key]
                         for group in GROUPS:
                             matched[group] = sum(oracle.per_episode[e.episode_id] for e in episode_scores

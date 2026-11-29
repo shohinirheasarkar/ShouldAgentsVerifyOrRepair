@@ -259,6 +259,9 @@ def main(argv: list[str] | None = None) -> None:
     _add_p3_arguments(experiment)
     experiment.add_argument("--budget-oracle", choices=(EXACT, GREEDY), default=EXACT,
                             help="budget-aware reference; greedy is a heuristic, not a lower bound")
+    experiment.add_argument("--budget-oracle-gap", type=float,
+                            help="stop the exact oracle within this relative MIP gap (labeled "
+                                 "exact-milp-gap<g>; default: proven optimal)")
     experiment.add_argument("--measure-latency", action="store_true",
                             help="record wall-clock query latency (non-deterministic)")
     experiment.add_argument("--cost-profile", type=Path,
@@ -299,7 +302,7 @@ def main(argv: list[str] | None = None) -> None:
                 measure_latency=args.measure_latency, stale_penalty=args.stale_penalty,
                 budget_units=args.budget, budget_window_seconds=args.budget_window_seconds,
                 queue_order=args.queue_order, budget_oracle_method=args.budget_oracle,
-                cost_profile=cost_profile,
+                budget_oracle_rel_gap=args.budget_oracle_gap, cost_profile=cost_profile,
                 learned_predictor=learned_predictor, p3_trust_margin=args.p3_trust_margin,
             ), RESULT_FIELDS)
         except (ValueError, OSError) as exc:

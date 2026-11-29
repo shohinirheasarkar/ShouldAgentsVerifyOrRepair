@@ -111,11 +111,20 @@ def budget_oracle(
     method: str = EXACT,
     cost_profile=None,
     seed: int | None = None,
+    mip_rel_gap: float | None = None,
 ) -> BudgetOracle:
-    """Minimum total cost achievable in hindsight under the shared repair budget."""
+    """Minimum total cost achievable in hindsight under the shared repair budget.
+
+    ``mip_rel_gap`` (exact method only) stops the solver once the schedule is
+    proved within that relative gap of the optimal savings; the method is then
+    labeled ``exact-milp-gap<g>`` and the achieved gap is reported. The default
+    ``None`` solves to proven optimality.
+    """
+    if mip_rel_gap is not None and not (0 <= mip_rel_gap < 1):
+        raise ValueError("mip_rel_gap must be in [0, 1)")
     if cost_profile is not None:
         return _measured_budget_oracle(workload, budget_units, window_seconds, stale_penalty,
-                                       allow_stale_use, method, cost_profile, seed)
+                                       allow_stale_use, method, cost_profile, seed, mip_rel_gap)
     if method not in (EXACT, GREEDY):
         raise ValueError(f"method must be {EXACT!r} or {GREEDY!r}")
     if window_seconds <= 0:
@@ -169,7 +178,7 @@ def budget_oracle(
                 used[option.window] += 1
         status = "heuristic"
     else:
-        chosen, status, gap = _solve_exact(options, capacity)
+        chosen, status, gap = _solve_exact(options, capacity, mip_rel_gap=mip_rel_gap)
 
     savings = {(o.episode_id, o.window): o.savings for o in options}
     per_episode = {episode_id: cost - savings.get((episode_id, chosen[episode_id]), 0.0)
@@ -177,15 +186,22 @@ def budget_oracle(
     used = Counter(chosen.values())
     return BudgetOracle(
         total_cost=sum(per_episode.values()), per_episode=per_episode, chosen=chosen,
-        method=GREEDY if status == "heuristic" else EXACT, status=status, mip_gap=gap,
+        method=_method_label(status, mip_rel_gap), status=status, mip_gap=gap,
         options=len(options),
         windows_at_capacity=sum(capacity is not None and count >= capacity for count in used.values()),
         repairs_per_window=dict(sorted(used.items())),
     )
 
 
+def _method_label(status: str, mip_rel_gap: float | None) -> str:
+    if status == "heuristic":
+        return GREEDY
+    return EXACT if mip_rel_gap is None else f"{EXACT}-gap{mip_rel_gap:g}"
+
+
 def _solve_exact(options: list[RepairOption], capacity: int | None, *,
-                 weights: dict[str, float] | None = None, budget_units: float | None = None):
+                 weights: dict[str, float] | None = None, budget_units: float | None = None,
+                 mip_rel_gap: float | None = None):
     """Exact 0/1 program; window rows count repairs, or sum ``weights`` up to ``budget_units``."""
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, milp
@@ -206,15 +222,18 @@ def _solve_exact(options: list[RepairOption], capacity: int | None, *,
         constraints=LinearConstraint(matrix.tocsr(), -np.inf, upper),
         integrality=np.ones(len(options)),
         bounds=Bounds(0, 1),
+        options={} if mip_rel_gap is None else {"mip_rel_gap": mip_rel_gap},
     )
     if result.status != 0 or result.x is None:
         raise RuntimeError(f"budget oracle solver failed: {result.message}")
     chosen = {option.episode_id: option.window for option, value in zip(options, result.x) if value > 0.5}
-    return chosen, "optimal", float(getattr(result, "mip_gap", 0.0) or 0.0)
+    status = "optimal" if mip_rel_gap is None else "within-gap"
+    return chosen, status, float(getattr(result, "mip_gap", 0.0) or 0.0)
 
 
 def _measured_budget_oracle(workload, budget_units, window_seconds, stale_penalty,
-                            allow_stale_use, method, cost_profile, seed) -> BudgetOracle:
+                            allow_stale_use, method, cost_profile, seed,
+                            mip_rel_gap=None) -> BudgetOracle:
     """Budget oracle with per-query and per-episode keyed cost draws (knapsack windows)."""
     from verify_repair.costs import repair_key, verify_key
 
@@ -281,7 +300,8 @@ def _measured_budget_oracle(workload, budget_units, window_seconds, stale_penalt
                 used[option.window] += cost
         status = "heuristic"
     else:
-        chosen, status, gap = _solve_exact(options, None, weights=weight, budget_units=budget_units)
+        chosen, status, gap = _solve_exact(options, None, weights=weight, budget_units=budget_units,
+                                           mip_rel_gap=mip_rel_gap)
 
     savings = {(o.episode_id, o.window): o.savings for o in options}
     per_episode = {episode_id: cost - savings.get((episode_id, chosen[episode_id]), 0.0)
@@ -293,7 +313,7 @@ def _measured_budget_oracle(workload, budget_units, window_seconds, stale_penalt
     cheapest = min(weight.values(), default=0.0)
     return BudgetOracle(
         total_cost=sum(per_episode.values()), per_episode=per_episode, chosen=chosen,
-        method=GREEDY if status == "heuristic" else EXACT, status=status, mip_gap=gap,
+        method=_method_label(status, mip_rel_gap), status=status, mip_gap=gap,
         options=len(options),
         windows_at_capacity=sum(budget_units is not None and spent + cheapest > budget_units + EPSILON
                                 for spent in spend.values()),
