@@ -60,7 +60,7 @@ def load(out: Path) -> list[dict]:
         if not path.with_name(path.name + ".done").exists():
             continue
         stage, setting = path.parent.parent.name, path.parent.name
-        trace = path.stem
+        trace = path.stem.split("--")[0]  # <trace>--<policy>.csv
         regime = re.sub(r"-10k-seed\d+$", "", trace)
         seed = int(re.search(r"seed(\d+)$", trace).group(1))
         with path.open(newline="") as stream:

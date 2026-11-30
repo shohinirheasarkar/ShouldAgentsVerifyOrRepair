@@ -2,8 +2,8 @@
 
 Generates the held-out synthetic-v2 traces, then replays every policy on the
 same saved traces under each setting, one ``run-experiment`` subprocess per
-(trace, setting) job (all ten policies, so each oracle is solved once),
-several in parallel. Existing outputs are
+(trace, setting, policy) job, several in parallel (each job re-solves its
+hindsight reference, under 30 s at 10K; small jobs lose little on a restart). Existing outputs are
 skipped, so an interrupted run resumes. Analysis is a separate step
 (``scripts/summarize_step9.py``).
 
@@ -27,7 +27,7 @@ Settings (``--stage``):
 Usage (from the repository root, OUT outside Git; the learned extra and an
 OpenMP runtime are needed for P3):
 
-    PYTHONPATH=src python scripts/run_step9.py --out ../step9-artifacts --jobs 6
+    PYTHONPATH=src python scripts/run_step9.py --out ../step9-artifacts --jobs 4
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -106,11 +107,21 @@ def done_marker(target: Path) -> Path:
     return target.with_name(target.name + ".done")
 
 
+MIN_FREE_BYTES = 6 * 10**9  # wait for disk space before starting a job (a full disk froze the test Mac)
+
+
 def run(command, log: Path, target: Path | None = None) -> int:
+    while shutil.disk_usage(log.parent).free < MIN_FREE_BYTES:
+        print(f"waiting: under {MIN_FREE_BYTES // 10**9} GB free", flush=True)
+        time.sleep(60)
     start = time.monotonic()
-    with log.open("w") as stream:
-        code = subprocess.call(command, stdout=stream, stderr=subprocess.STDOUT)
-        stream.write(f"\nexit={code} seconds={time.monotonic() - start:.1f}\n")
+    try:
+        with log.open("w") as stream:
+            code = subprocess.call(command, stdout=stream, stderr=subprocess.STDOUT)
+            stream.write(f"\nexit={code} seconds={time.monotonic() - start:.1f}\n")
+    except OSError as error:  # e.g. disk full: fail this job only; a rerun retries it
+        print(f"job failed ({error}): {log.name}", flush=True)
+        return 1
     if code == 0 and target is not None:
         done_marker(target).touch()  # run-experiment creates its output early; only this marks completion
     return code
@@ -119,7 +130,7 @@ def run(command, log: Path, target: Path | None = None) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--stage", nargs="+", default=["primary", "nominal", "ablation"],
                         choices=["primary", "nominal", "ablation"])
     parser.add_argument("--settings", nargs="+", help="only run these setting names")
@@ -153,18 +164,21 @@ def main() -> int:
             if args.settings and setting not in args.settings:
                 continue
             for name, path in traces[stage]:
-                target = out / "results" / stage / setting / f"{name}.csv"
-                if done_marker(target).exists():
-                    continue
-                if target.exists():
-                    if args.skip_running:
+                for policy in POLICIES:
+                    target = out / "results" / stage / setting / f"{name}--{policy}.csv"
+                    if done_marker(target).exists():
                         continue
-                    target.unlink()  # partial output from an interrupted run
-                target.parent.mkdir(parents=True, exist_ok=True)
-                jobs.append(([python, "-m", "verify_repair.cli", "run-experiment",
-                              "--workload", str(path), "--policies", *POLICIES, *run_args,
-                              "--p3-model", P3_MODEL, "--output", str(target)],
-                             out / "logs" / f"{stage}--{setting}--{name}.txt", target))
+                    if target.exists():
+                        if args.skip_running:
+                            continue
+                        target.unlink()  # partial output from an interrupted run
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    command = [python, "-m", "verify_repair.cli", "run-experiment",
+                               "--workload", str(path), "--policies", policy, *run_args,
+                               "--output", str(target)]
+                    if policy.startswith("p3"):
+                        command += ["--p3-model", P3_MODEL]
+                    jobs.append((command, out / "logs" / f"{stage}--{setting}--{name}--{policy}.txt", target))
     # Longest first (shifting traces have three times the queries).
     jobs.sort(key=lambda job: "shifting" not in str(job[1]))
     print(f"{len(jobs)} jobs, {args.jobs} parallel", flush=True)

@@ -39,6 +39,14 @@ window, maximizing total savings. Oracle cost = `sum_e q*k_e - savings`.
   descending savings. It is a feasible schedule, so its cost is an **upper**
   bound on the optimum, not a lower bound, and rows say so in
   `budget_oracle_method`.
+* **Gap tolerance (added for final-plan Step 9):** with measured (variable)
+  repair costs the per-window knapsack is no longer totally unimodular, and
+  proving optimality at 10K took over 35 minutes. `--budget-oracle-gap G`
+  (0 ≤ G < 1) stops HiGHS once the incumbent is within relative gap `G` of
+  its lower bound. The result is a feasible schedule within `G` of the
+  optimum; rows label it `budget_oracle_method = exact-milp-gap<G>`, status
+  `within-gap`, and record the achieved gap. Step 9 and Step 11 use
+  `G = 0.001`. The default (no flag) still requires proven optimality.
 
 Stale-use semantics match Step 2 (`min(c_v, λ)` per query; relaxed 0 for expiry
 episodes).

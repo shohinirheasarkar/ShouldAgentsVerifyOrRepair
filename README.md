@@ -363,7 +363,10 @@ and be summarized together. The oracle formula assumes the synthetic-v1
 contract (one correction per memory before its queries). For repeated
 source-change episodes and the implemented budget-aware reference, use
 `synthetic-v2`; see [Step 2](docs/step2/README.md) and
-[Step 4](docs/step4/README.md).
+[Step 4](docs/step4/README.md). With measured costs and a budget, add
+`--budget-oracle-gap 0.001` at 10K scale: it accepts a budget-oracle schedule
+proven within 0.1% of optimal and labels it `exact-milp-gap0.001`, because
+proving exact optimality there can take over half an hour.
 
 ## Local LLM mode (Step 5)
 

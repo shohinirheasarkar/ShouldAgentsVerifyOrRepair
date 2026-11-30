@@ -9,9 +9,9 @@ the corrected v6 wall-ms cost profile, lambda = 2,000 ms, and
 * a budget of 100 mean repairs per hour per 10,000 memories (100 at 10K,
   1,000 at 100K), with the budget-aware oracle solved within a 0.1% MIP gap.
 
-Each replay runs as its own process under ``/usr/bin/time -l`` (macOS) or
+Each (size, setting, policy) replay runs as its own process under ``/usr/bin/time -l`` (macOS) or
 ``-v`` (Linux), so peak resident memory and wall time are measured per
-(size, setting). Runs execute one at a time, so timings are not distorted by
+replay. Runs execute one at a time, so timings are not distorted by
 other jobs. ``scaling.json`` records trace size and events, wall seconds,
 events per second, peak RSS, and output sizes. Results are cost replay, not
 100K LLM-in-the-loop measurements.
@@ -66,6 +66,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--sizes", type=int, nargs="+", default=[10000, 100000])
     parser.add_argument("--settings", nargs="+", default=["unlimited", "budgeted"])
+    parser.add_argument("--policies", nargs="+", default=list(POLICIES), choices=POLICIES)
     args = parser.parse_args()
     out = args.out.resolve()
     for sub in ("workloads", "results", "logs"):
@@ -89,24 +90,28 @@ def main() -> int:
             record["runs"][f"generate-{label}"] = {**gen, "summary": re.sub(r" output=.*", "", summary)}
         record["runs"].setdefault(f"trace-{label}", {"bytes": trace.stat().st_size})
         for setting in args.settings:
-            name = f"{label}-{setting}"
-            target = out / "results" / f"{name}.csv"
-            if name in record["runs"] and record["runs"][name]["exit"] == 0:
-                continue
-            target.unlink(missing_ok=True)
-            command = [python, "-m", "verify_repair.cli", "run-experiment", "--workload", str(trace),
-                       "--policies", *POLICIES, "--p3-model", P3_MODEL, "--cost-profile", PROFILE,
-                       "--stale-penalty", "2000", "--output", str(target)]
-            if setting == "budgeted":
-                repairs = 100 * size / 10000
-                command += ["--budget", repr(repairs * repair_estimate()), "--budget-oracle-gap", "0.001"]
-            print(f"running {name}", flush=True)
-            result = timed(command, out / "logs" / f"{name}.txt")
-            result["budget_repairs_per_hour"] = 100 * size / 10000 if setting == "budgeted" else None
-            result["output_bytes"] = target.stat().st_size if target.exists() else None
-            record["runs"][name] = result
-            record_path.write_text(json.dumps(record, indent=1) + "\n")
-            print(name, result, flush=True)
+            for policy in args.policies:
+                name = f"{label}-{setting}-{policy}"
+                target = out / "results" / f"{name}.csv"
+                if name in record["runs"] and record["runs"][name]["exit"] == 0:
+                    continue
+                target.unlink(missing_ok=True)
+                command = [python, "-m", "verify_repair.cli", "run-experiment", "--workload", str(trace),
+                           "--policies", policy, "--cost-profile", PROFILE, "--stale-penalty", "2000",
+                           "--output", str(target)]
+                if policy.startswith("p3"):
+                    command += ["--p3-model", P3_MODEL]
+                if setting == "budgeted":
+                    repairs = 100 * size / 10000
+                    command += ["--budget", repr(repairs * repair_estimate()), "--budget-oracle-gap", "0.001"]
+                print(f"running {name}", flush=True)
+                result = timed(command, out / "logs" / f"{name}.txt")
+                result.update(size=size, setting=setting, policy=policy,
+                              budget_repairs_per_hour=100 * size / 10000 if setting == "budgeted" else None,
+                              output_bytes=target.stat().st_size if target.exists() else None)
+                record["runs"][name] = result
+                record_path.write_text(json.dumps(record, indent=1) + "\n")
+                print(name, result, flush=True)
     record_path.write_text(json.dumps(record, indent=1) + "\n")
     return 0
 
