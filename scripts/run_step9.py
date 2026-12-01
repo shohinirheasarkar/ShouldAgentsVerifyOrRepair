@@ -35,6 +35,7 @@ import argparse
 import hashlib
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -134,6 +135,10 @@ def main() -> int:
     parser.add_argument("--stage", nargs="+", default=["primary", "nominal", "ablation"],
                         choices=["primary", "nominal", "ablation"])
     parser.add_argument("--settings", nargs="+", help="only run these setting names")
+    parser.add_argument("--emit", type=Path, metavar="DIR",
+                        help="write generate.txt and jobs.txt (one shell line per job, for a Slurm "
+                             "array) into DIR instead of running anything; call again after "
+                             "generation to record trace hashes")
     parser.add_argument("--skip-running", action="store_true",
                         help="leave unfinished outputs alone (another runner is writing them)")
     args = parser.parse_args()
@@ -145,9 +150,17 @@ def main() -> int:
     manifest_path = out / "workloads" / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     traces = {}
+    generate: list[str] = []
     for stage in args.stage:
         for name, gen_args in trace_specs(stage):
             path = out / "workloads" / f"{name}.json"
+            if not path.exists() and args.emit:
+                line = shlex.join([python, "-m", "verify_repair.cli", "generate-evolving", *gen_args,
+                                   "--output", str(path)])
+                if line not in generate:  # stages share traces (nominal reuses the stable ones)
+                    generate.append(line)
+                traces.setdefault(stage, []).append((name, path))
+                continue
             if not path.exists():
                 code = run([python, "-m", "verify_repair.cli", "generate-evolving", *gen_args,
                             "--output", str(path)], out / "logs" / f"generate-{name}.txt")
@@ -181,6 +194,18 @@ def main() -> int:
                     jobs.append((command, out / "logs" / f"{stage}--{setting}--{name}--{policy}.txt", target))
     # Longest first (shifting traces have three times the queries).
     jobs.sort(key=lambda job: "shifting" not in str(job[1]))
+    if args.emit:
+        args.emit.mkdir(parents=True, exist_ok=True)
+        (args.emit / "generate.txt").write_text("".join(line + "\n" for line in generate))
+        lines = []
+        for command, log, target in jobs:
+            done = shlex.quote(str(done_marker(target)))
+            lines.append(f"[ -e {done} ] || {{ rm -f {shlex.quote(str(target))}; {shlex.join(command)} "
+                         f"> {shlex.quote(str(log))} 2>&1 && touch {done}; }}\n")
+        (args.emit / "jobs.txt").write_text("".join(lines))
+        print(f"emitted {len(generate)} generation and {len(lines)} job lines to {args.emit}", flush=True)
+        write_run_info(out, args)
+        return 0
     print(f"{len(jobs)} jobs, {args.jobs} parallel", flush=True)
     failures = 0
     with ThreadPoolExecutor(args.jobs) as pool:
@@ -188,6 +213,11 @@ def main() -> int:
             failures += bool(code)
             if done % 10 == 0 or done == len(jobs):
                 print(f"{done}/{len(jobs)} done, {failures} failed", flush=True)
+    write_run_info(out, args)
+    return 1 if failures else 0
+
+
+def write_run_info(out: Path, args) -> None:
     (out / "run_info.json").write_text(json.dumps({
         "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
         "python": sys.version, "stages": args.stage, "jobs": args.jobs,
@@ -195,7 +225,6 @@ def main() -> int:
         "repair_estimate_ms": repair_estimate(), "budget_repairs_per_hour": BUDGET_REPAIRS_PER_HOUR, "oracle_gap": ORACLE_GAP,
         "dyld_library_path": os.environ.get("DYLD_LIBRARY_PATH"),
     }, indent=1) + "\n")
-    return 1 if failures else 0
 
 
 if __name__ == "__main__":
