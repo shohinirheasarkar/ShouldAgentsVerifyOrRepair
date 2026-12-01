@@ -15,6 +15,7 @@ Long-running agents may retain summaries built from facts that later change. Whe
 | [docs/final-plan/README.md](docs/final-plan/README.md) | Step-by-step handoff plan from the midterm to final submission | Active |
 | [docs/midterm.md](docs/midterm.md) | Midterm requirements| Pending |
 | [docs/artifact-audit.md](docs/artifact-audit.md) | Audit and reproducibility evidence | Package complete; teammate reproduction recorded (`docs/step8/teammate-reproduction.md`) |
+| [docs/step9/README.md](docs/step9/README.md) | Held-out 10K results: all policies, budgets, ablations (measured-cost replay) | Done (December 1, 2026) |
 | [docs/final-presentation.md](docs/final-presentation.md) | Presentation rubric and slides | Pending |
 | [docs/final-report.md](docs/final-report.md) | Final paper checklist | Pending |
 | [docs/related-works.md](docs/related-works.md) | Papers to verify and annotated notes | In progress |

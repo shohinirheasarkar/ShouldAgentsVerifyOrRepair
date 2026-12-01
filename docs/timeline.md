@@ -21,7 +21,7 @@ Status key: **Done** · **Partial** · **Not started**
 | 8–9 | 10K generator, P1, P2, oracle and regret, midterm report | Done |
 | 10 | Repair budget, budget-aware oracle, evolving workloads, stale-use Periodic Refresh | Done (post-midterm Steps 1–4) |
 | 11 | LLM VERIFY/REPAIR, measured costs, cost replay, semantic dirty-bit check | Done with v6 pilot (job 24312071); independent teammate review signed by Arik |
-| 12 | P3 on held-out and shifted traces; artifact audit | Partial: P3 development (Step 7) and artifact audit (Step 8) complete; held-out P3 evaluation is Step 9 |
+| 12 | P3 on held-out and shifted traces; artifact audit | Done: P3 development (Step 7), artifact audit (Step 8), held-out evaluation (Step 9) |
 | 13–14 | LongMemEval subset, 100K cost replay, multi-seed evaluation, paper draft | Not started |
 | 15 | Final paper and presentation | Not started |
 
@@ -143,11 +143,20 @@ savings lowers cost by up to 21%.
       (Amelia; clean clone at `ada8af0`, all deterministic outputs
       byte-identical; [record](step8/teammate-reproduction.md)). The owner
       license decision remains open.
-- [ ] **Step 9: final 10K held-out experiments** (all policies incl. P3,
-      ≥5 held-out seeds, budget sweeps, measured costs, paired 95% CIs).
-- [ ] **Step 10: LongMemEval subset** (answer quality), if time allows.
-- [ ] **Step 11: 100K measured-cost replay** and scaling table.
-- [ ] **Step 12: paper draft** (target December 6), extending `docs/midterm/midterm_report.tex`.
+- [x] **Step 9: final 10K held-out experiments** (December 1): all ten
+      policies, seeds 9101–9105, stable/bursty/shifting, unlimited and
+      300/100 repairs-per-hour budgets, measured costs, paired 95% CIs,
+      nominal-cost and correction/complexity ablations
+      ([docs/step9/](step9/README.md)). P2 beats P1 on every seed with no
+      budget; Repair-on-First-Access is best under bursty/shifting demand; P3
+      loses under shift and hedging only recovers P1; tight budgets erase the
+      differences between policies.
+- [ ] **Step 10: LongMemEval subset.** The subset and scope are done
+      ([step-10.md](step10/step-10.md)); the GPU run was not done, by team
+      decision (k = 1, so no reuse economics).
+- [ ] **Step 11: 100K measured-cost replay.** Not run, by team decision;
+      the script is ready.
+- [ ] **Step 12: paper draft.** Not planned (team decision, December 1).
 
 ### Week 15
 
@@ -164,8 +173,8 @@ savings lowers cost by up to 21%.
 | 1 | P1 and P2 versus baselines at 10K, with cost and p95 latency | Done (midterm) |
 | 2 (Week 15) | All baselines and the hindsight oracle with regret | Done |
 | 2 | Semantic dirty-bit check | Done at toy/1K scale; v6 evidence and signed review in Step 6 |
-| 2 | P3 with input analysis | Step 7 development handoff done; held-out evaluation remains Step 9 |
-| 2 | Repair-budget experiments; stable vs. shifting workloads at 10K | Partial: 100-memory development results; 10K runs belong to final-plan Step 9 |
-| 2 | LongMemEval and RealTime QA answer quality | Not started (RealTime QA moved to stretch) |
-| 2 | 100K scaling; reproducible repository and final paper | Reproducibility package done and teammate-reproduced (Step 8); 100K (Step 11) and final paper remain |
+| 2 | P3 with input analysis | Done: Step 7 development and Step 9 held-out evaluation |
+| 2 | Repair-budget experiments; stable vs. shifting workloads at 10K | Done (Step 9) |
+| 2 | LongMemEval and RealTime QA answer quality | LongMemEval subset scoped, not run (k = 1); RealTime QA moved to stretch |
+| 2 | 100K scaling; reproducible repository and final paper | Reproducibility package done and teammate-reproduced (Step 8); 100K (Step 11) and final paper not planned |
 | 3 (stretch) | 1M cost-replay, hedged P3 under adversarial shift, public trace release | Not started |

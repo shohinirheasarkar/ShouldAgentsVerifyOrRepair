@@ -241,14 +241,23 @@ See [validation](../step8/validation.md) and [security findings](../step8/securi
 
 Produce held-out cost, quality, budget, and demand-shift comparisons for all required policies.
 
-- [ ] **9.1** Extend result CSVs/plots to carry workload version/split, B/window, λ, model/predictor/cost-profile IDs, and timing units. Keep incompatible settings separate in summaries.
-- [ ] **9.2** Save the runnable experiment configurations: all seven existing policies, new scheduled variant, P3/hedge, matched budget references, cost ratios 2/5/10, measured-cost profiles, and targeted workload/budget sweeps.
-- [ ] **9.3** Replay the same saved histories, initial state, retrieval setup, and cost samples for every policy. Use at least five held-out seeds per primary setting; include stable/shifting demand, repeated corrections, and tight through nonbinding budgets.
-- [ ] **9.4** Save per-seed outputs and produce paired differences with 95% intervals, including cold/warm/hot results, cost/regret, VERIFY/REPAIR/DEFER counts, backlog, and budget use.
-- [ ] **9.5** Run targeted ablations for prediction/hedging, correction rate, summary complexity, budget, and nominal versus measured costs. Keep actual answer quality/latency from LLM runs distinct from cost-only replay outputs.
-- [ ] **9.6** Collect forecast failures, unnecessary repairs, budget starvation, and model/retrieval errors; retain negative and null results.
+- [x] **9.1** Extend result CSVs/plots to carry workload version/split, B/window, λ, model/predictor/cost-profile IDs, and timing units. Keep incompatible settings separate in summaries.
+- [x] **9.2** Save the runnable experiment configurations: all seven existing policies, new scheduled variant, P3/hedge, matched budget references, cost ratios 2/5/10, measured-cost profiles, and targeted workload/budget sweeps.
+- [x] **9.3** Replay the same saved histories, initial state, retrieval setup, and cost samples for every policy. Use at least five held-out seeds per primary setting; include stable/shifting demand, repeated corrections, and tight through nonbinding budgets.
+- [x] **9.4** Save per-seed outputs and produce paired differences with 95% intervals, including cold/warm/hot results, cost/regret, VERIFY/REPAIR/DEFER counts, backlog, and budget use.
+- [x] **9.5** Run targeted ablations for prediction/hedging, correction rate, summary complexity, budget, and nominal versus measured costs. Keep actual answer quality/latency from LLM runs distinct from cost-only replay outputs.
+- [x] **9.6** Collect forecast failures, unnecessary repairs, budget starvation, and model/retrieval errors; retain negative and null results.
 
 **Handoff:** Raw/summary CSVs, reproducible plotting commands, held-out tables/figures, and failure examples. Steps 10–11 add external and scale checks.
+
+**Status (December 1, 2026):** done. 620 measured-cost replay runs (ten
+policies; stable/bursty/shifting × seeds 9101–9105 × unlimited, 300/h, and
+100/h budgets; nominal c_r 2/5/10; correction-rate and summary-size
+ablations) ran on the UMIACS Nexus cluster at `11f1147`. Tables, figures,
+paired intervals, and failure analysis are in
+[`docs/step9/`](../step9/README.md). Failures are analyzed through aggregate
+counts and demand groups, not per-memory examples. No LLM or retrieval errors
+apply, because these runs are cost replay.
 
 **Code / reference:** `src/verify_repair/experiments.py`; `scripts/plot_experiment.py`; `docs/evaluation_protocol.md`.
 
@@ -264,6 +273,12 @@ Check answer quality on realistic histories using the completed maintenance poli
 
 **Handoff:** A runnable benchmark adapter, fixed subset manifest, official-metric results, and an error-analysis table. Step 11 completes the scale evaluation.
 
+**Status (December 1, 2026):** 10.1 and 10.5 are done
+([`docs/step10/step-10.md`](../step10/step-10.md)). The team decided not to
+build the adapter or run the GPU check (10.2–10.4). LongMemEval asks about
+each fact once (k = 1), so it cannot test the reuse economics. It is reported
+as scoped future work.
+
 **Code / reference:** `docs/midterm/midterm_report.tex`; `docs/research-grade-memory-handoff.md`.
 
 ## Step 11 — Run and profile 100K cost replay
@@ -276,6 +291,9 @@ Show how the implemented system scales using measured-cost profiles.
 - [ ] **11.4** Save raw results, configurations, checksums, hardware details, and exact commands outside Git for large artifacts. Label the results as cost replay rather than 100K LLM-in-the-loop measurements.
 
 **Handoff:** 100K results, a 10K-versus-100K scaling table/figure, and a bottleneck analysis. Step 12 combines all results into the paper draft.
+
+**Status (December 1, 2026):** not run, by team decision. `scripts/run_step11.py`
+is ready (one policy per process, with peak-memory timing).
 
 **Code / reference:** `docs/midterm/midterm_report.tex`; `README.md`.
 
@@ -290,6 +308,9 @@ Turn the completed studies into a defensible final report. Target: December 6, 2
 - [ ] **12.5** Record individual contributions, deviations from the proposal/midterm, benchmark exclusions, fallbacks, and unimplemented stretch work. Obtain a teammate's review of the complete draft.
 
 **Handoff:** A reviewed paper draft with reproducible figures and evidence for each main claim. Step 13 completes the deliverables and submissions.
+
+**Status (December 1, 2026):** not planned. The team decided to finish with
+the Step 9 results and the presentation.
 
 **Code / reference:** `docs/final-report.md`; `docs/related-works.md`; `docs/midterm/references.bib`.
 

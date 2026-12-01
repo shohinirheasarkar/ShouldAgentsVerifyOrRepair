@@ -177,7 +177,6 @@ def plots(summary, pairs, dest: Path):
         ax.set_yticks(range(len(contrasts)), [LABELS[p] for p in contrasts], fontsize=8)
         ax.invert_yaxis()
         ax.set_title(setting.replace("measured-", ""), fontsize=9)
-        ax.set_xscale("log")
         ax.set_xlabel("total cost / P1 (paired by seed)")
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].legend(fontsize=8)
