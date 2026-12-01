@@ -953,6 +953,11 @@ class Simulator:
                     cost = self._repair_cost(summary_id, stale.stale_episode_id)
                     repaired = execute_repair(summary_id, event.timestamp, cost)
                     if repaired is None:
+                        if state.is_queued(summary_id, stale.stale_episode_id):
+                            # Already deferred for this episode: a tick re-requesting it is not a
+                            # new deferral. Logging every re-request kept one row per stale summary
+                            # per tick and exhausted memory on 10K budgeted traces.
+                            continue
                         state.enqueue(summary_id, stale.stale_episode_id, stale.stale_since,
                                       event.timestamp, "tick")
                         log(

@@ -184,3 +184,20 @@ def test_experiment_runner_reports_budget_columns(tmp_path):
             if row["group"] == "all"]
     # Memory 2's correction-time repair is deferred, then refused again at its minute-40 query.
     assert rows[0]["budget_units"] == 3 and rows[0]["deferrals"] == 2 and rows[0]["executed_from_queue"] == 1
+
+
+@pytest.mark.parametrize("name", ["periodic-refresh", "periodic-refresh-stale"])
+def test_ticks_do_not_re_defer_a_summary_already_queued_for_its_episode(name):
+    # Zero budget, a tick every 4 events: both memories stay stale and are re-requested at
+    # ticks 4, 8, and 12. Each (summary, episode) is deferred and logged once, not per tick
+    # (logging every re-request exhausted memory on 10K budgeted traces).
+    workload = workload_from_spec(
+        changes=[(10, 1, 1, CT.CORRECTION, "birch", None), (20, 2, 1, CT.CORRECTION, "cedar", None)],
+        queries=[(30 + 5 * i, 1 + i % 2, 1) for i in range(10)], memories=2, hours=3.0)
+    result = run(workload, name, units=0)
+    ticks = [row for row in result.logs if row["maintenance_trigger"] == "scheduled_tick"]
+    assert len({row["maintenance_tick"] for row in ticks}) == 1  # later ticks add no rows
+    assert sorted(row["summary_id"] for row in ticks) == sorted({row["summary_id"] for row in ticks})
+    assert all(row["budget_outcome"] == "deferred" for row in ticks)
+    assert result.budget["deferrals"] == 2 and result.budget["still_queued"] == 2
+    assert result.repairs == 0

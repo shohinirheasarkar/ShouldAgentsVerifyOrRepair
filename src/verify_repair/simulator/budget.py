@@ -129,6 +129,11 @@ class BudgetState:
             self.queue[summary_id] = QueueEntry(summary_id, episode_id, stale_since, at_time, trigger)
             self.peak_queue = max(self.peak_queue, len(self.queue))
 
+    def is_queued(self, summary_id: str, episode_id: str) -> bool:
+        """True when this summary already waits in the queue for this stale episode."""
+        entry = self.queue.get(summary_id)
+        return entry is not None and entry.episode_id == episode_id
+
     def retag(self, summary_id: str, episode_id: str) -> None:
         entry = self.queue.get(summary_id)
         if entry is not None and entry.episode_id != episode_id:
