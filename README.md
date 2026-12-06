@@ -8,16 +8,7 @@ When a source fact changes, an agent’s stored summary can go out of date. **VE
 
 This Python simulator replays the same changes and queries under different policies. **P1** repairs when another verification would bring spending up to the cost of one repair. **P2** can repair earlier when recent accesses predict enough reuse. **P3** learns a reuse forecast from past accesses, source changes, and summary features. Its hedged variant keeps P1’s repair deadline. Baselines include always verifying, repairing immediately or on first access, and scheduled refresh. With a **shared repair budget**, query-time repairs that cannot fit are deferred and the current query is verified.
 
-```mermaid
-flowchart TD
-    C["Source change"] --> L["SQLite fact ledger<br/>Keeps every fact version"]
-    L -->|"Marks dependent summaries stale"| S["Stored summaries and search index"]
-    Q["Query"] -->|"Retrieves a summary"| S
-    S -->|"Stale summary"| P["Maintenance policy"]
-    P --> V["VERIFY<br/>Read current facts for this query"]
-    P --> R["REPAIR<br/>Rebuild from current facts"]
-    R -->|"Save refreshed summary"| S
-```
+![Source changes enter the fact ledger and mark dependent summaries stale. A query retrieves a summary. For stale memory, VERIFY reads current facts for this query, while REPAIR refreshes the stored summary.](docs/architecture.png)
 
 ## What we found
 
